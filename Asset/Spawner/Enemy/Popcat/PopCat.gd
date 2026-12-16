@@ -4,21 +4,21 @@
 
 extends Area2D
 
-export var speed = 150
-export var last = 12
-export var attack = 1
-export var attack_interval = 2
-export var flipped = false
-export var bullet_speed = 4
-export var bullet_scale = Vector2(0.6,0.6)
-export (Resource) var bubble
+@export var speed = 150
+@export var last = 12
+@export var attack = 1
+@export var attack_interval = 2
+@export var flipped = false
+@export var bullet_speed = 4
+@export var bullet_scale = Vector2(0.6,0.6)
+@export var bubble: Resource
 
-onready var death_timer = $DeathTimer
-onready var attack_timer = $AttackTimer
-onready var animation = $AnimatedSprite
-onready var bullet_spawn = $BulletSpawn
-onready var ufo = $UFO
-onready var global = get_node("/root/Global")
+@onready var death_timer = $DeathTimer
+@onready var attack_timer = $AttackTimer
+@onready var animation = $AnimatedSprite2D
+@onready var bullet_spawn = $BulletSpawn
+@onready var ufo = $UFO
+@onready var global = get_node("/root/Global")
 
 func _ready():
 	if global.altitude.level == global.altitude.SPACE:
@@ -40,7 +40,7 @@ func _on_AttackTimer_timeout():
 
 func _on_AnimatedSprite_animation_finished():
 	if animation.animation == "attack":
-		var bullet = bubble.instance()
+		var bullet = bubble.instantiate()
 		bullet.damage = attack
 		bullet.last = 8
 		var bullet_pos = bullet_spawn.global_position

@@ -6,21 +6,21 @@
 extends Node2D
 
 # Exported variables
-export (Resource) var Cloud
-export var cloud_speed = 150
-export var cloud_last = 10
-export var cloud_interval = 3
+@export var Cloud: Resource
+@export var cloud_speed = 150
+@export var cloud_last = 10
+@export var cloud_interval = 3
 
 # Variables
 var spawn_y_min = 0
 var spawn_y_max = 0
-onready var Rng = RandomNumberGenerator.new() # random number generator
+@onready var Rng = RandomNumberGenerator.new() # random number generator
 
 # Nodes
-onready var Spawn = $Spawn
-onready var SpawnTop = $Spawn/Top
-onready var SpawnBottom = $Spawn/Bottom
-onready var CloudSpawnTimer = $Timer/Cloud
+@onready var Spawn = $Spawn
+@onready var SpawnTop = $Spawn/Top
+@onready var SpawnBottom = $Spawn/Bottom
+@onready var CloudSpawnTimer = $Timer/Cloud
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -36,7 +36,7 @@ func get_random_spawn_y():
 
 # Spawn cloud
 func _on_Cloud_timeout():
-	var cloud = Cloud.instance()
+	var cloud = Cloud.instantiate()
 	cloud.speed = cloud_speed
 	cloud.last = cloud_last
 	cloud.position.y = get_random_spawn_y()

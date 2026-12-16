@@ -5,15 +5,15 @@
 extends Node2D
 
 # Exported variables
-export var speed = 150 # how fast each building moves
-export var last = 10 # how long will this building last after spawning in second
+@export var speed = 150 # how fast each building moves
+@export var last = 10 # how long will this building last after spawning in second
 
 # Variables
 var rng = RandomNumberGenerator.new() # random number generator
 
 # Nodes
-onready var doors = [$Door/Left, $Door/Center, $Door/Right] # put door nodes into an array and toggle them by random index
-onready var DeathTimer = $DeathTimer # when trigger, remove this building from node tree and memory
+@onready var doors = [$Door/Left, $Door/Center, $Door/Right] # put door nodes into an array and toggle them by random index
+@onready var DeathTimer = $DeathTimer # when trigger, remove this building from node tree and memory
 
 # Called when the node enters the scene tree for the first time
 func _ready():

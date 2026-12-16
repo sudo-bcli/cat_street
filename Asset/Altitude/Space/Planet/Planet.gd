@@ -5,11 +5,11 @@
 extends Node2D
 
 # Exported variables
-export var speed = 150 # how fast will this node move
-export var last = 10 # how long will this node live (sec)
+@export var speed = 150 # how fast will this node move
+@export var last = 10 # how long will this node live (sec)
 
 # Nodes
-onready var PlanetTimer = $Timer
+@onready var PlanetTimer = $Timer
 
 # Called when the node enters the scene tree for the first time
 func _ready():

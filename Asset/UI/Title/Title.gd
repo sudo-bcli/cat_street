@@ -5,12 +5,12 @@
 extends Control
 
 # Exported Variables
-export var initial_volume = -50 # db
-export var volume_increase_speed = 0.05
+@export var initial_volume = -50 # db
+@export var volume_increase_speed = 0.05
 
 # Nodes
-onready var global = get_node("/root/Global")
-onready var target_volume = global.audio.volume
+@onready var global = get_node("/root/Global")
+@onready var target_volume = global.audio.volume
 
 # Called when the node enters the scene tree for the first time
 func _ready():

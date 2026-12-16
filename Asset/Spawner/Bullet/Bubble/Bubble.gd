@@ -3,15 +3,15 @@
 #========================
 extends Area2D
 
-export var velocity = Vector2(0,0)
-export var last = 10
-export var damage = 1
-export var modulate_target = 0.6
-export var modulate_speed = 0.05
+@export var velocity = Vector2(0,0)
+@export var last = 10
+@export var damage = 1
+@export var modulate_target = 0.6
+@export var modulate_speed = 0.05
 
-onready var death_timer = $DeathTimer
-onready var global = get_node("/root/Global")
-onready var sprite = $Sprite
+@onready var death_timer = $DeathTimer
+@onready var global = get_node("/root/Global")
+@onready var sprite = $Sprite2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready():

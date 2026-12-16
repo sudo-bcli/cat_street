@@ -14,30 +14,30 @@ floor_scene = ExtResource( 3 )
 building_scene = ExtResource( 2 )
 
 [node name="Label" type="Label" parent="."]
-margin_left = -184.0
-margin_top = 5.0
-margin_right = -18.0
-margin_bottom = 30.0
+offset_left = -184.0
+offset_top = 5.0
+offset_right = -18.0
+offset_bottom = 30.0
 text = "Street"
 
 [node name="BuildingSpawn" type="Node2D" parent="."]
 position = Vector2( 1404, 565 )
 
 [node name="Label" type="Label" parent="BuildingSpawn"]
-margin_left = -80.0
-margin_top = -36.0
-margin_right = 86.0
-margin_bottom = -11.0
+offset_left = -80.0
+offset_top = -36.0
+offset_right = 86.0
+offset_bottom = -11.0
 text = "Building Spawn"
 
 [node name="FloorSpawn" type="Node2D" parent="."]
 position = Vector2( 1218, 586 )
 
 [node name="Label" type="Label" parent="FloorSpawn"]
-margin_left = -62.0
-margin_top = -31.0
-margin_right = 72.0
-margin_bottom = -6.0
+offset_left = -62.0
+offset_top = -31.0
+offset_right = 72.0
+offset_bottom = -6.0
 text = "Floor Spawn"
 
 [node name="FloorSpawnTimer" type="Timer" parent="."]

@@ -8,24 +8,22 @@ extends Node2D
 enum {ASIA=1,CAVE=2,STREET=3,SKY=4,SPACE=5}
 
 # Exported variables
-export var level = STREET # height level, see enum
-export var height = 0 # current y corridinate (up is positive)
-export var gap = 3000 # gap between two height levels
-export var duration = 1.5 # tween duration in seconds
-export var difficulty_decrease = 1.5
+@export var level = STREET # height level, see enum
+@export var height = 0 # current y corridinate (up is positive)
+@export var gap = 3000 # gap between two height levels
+@export var duration = 1.5 # tween duration in seconds
+@export var difficulty_decrease = 1.5
 
 # Variables
 var changing = false # during a tween?
 var new_level = STREET # altutide level to change to
 
 # Nodes
-onready var timer = $Timer
-onready var tween = Tween.new()
-onready var global = get_node("/root/Global")
+@onready var timer = $Timer
+@onready var global = get_node("/root/Global")
 
 # Called when the node enters the scene tree for the first time
 func _ready():
-	add_child(tween)
 	height = position.y
 	global.altitude = self # set global variable
 	timer.one_shot = true
@@ -41,8 +39,7 @@ func change(to_level:int):
 	if to_level != level:
 		var from = global_position
 		var to = Vector2(from.x, from.y + (to_level - level) * gap)
-		tween.interpolate_property(self, "position", from, to, duration)
-		tween.start()
+		create_tween().tween_property(self, "global_position", to, duration)
 		changing = true
 		new_level = to_level
 		global.spawner.disabled = true

@@ -5,22 +5,22 @@ extends Control
 
 enum {TITLE, GAME, PAUSE, OVER}
 
-export var state = TITLE
-export var allow_reload = false
+@export var state = TITLE
+@export var allow_reload = false
 
-onready var hearts = [$Health/Heart1,$Health/Heart2,$Health/Heart3,$Health/Heart4,$Health/Heart5]
-onready var distance = [$Distance/AnimatedSprite4,$Distance/AnimatedSprite3,$Distance/AnimatedSprite2,$Distance/AnimatedSprite1]
-onready var pause = $Pause
-onready var game_over = $GameOver
-onready var any_key = $GameOver/AnyKey
-onready var reload_timer = $ReloadTimer
-onready var global = get_node("/root/Global")
+@onready var hearts = [$Health/Heart1,$Health/Heart2,$Health/Heart3,$Health/Heart4,$Health/Heart5]
+@onready var distance = [$Distance/AnimatedSprite4,$Distance/AnimatedSprite3,$Distance/AnimatedSprite2,$Distance/AnimatedSprite1]
+@onready var pause = $Pause
+@onready var game_over = $GameOver
+@onready var any_key = $GameOver/AnyKey
+@onready var reload_timer = $ReloadTimer
+@onready var global = get_node("/root/Global")
 
 func _ready():
 	global.hud = self
 	pause.visible = false
 	game_over.visible = false
-	self.pause_mode = Node.PAUSE_MODE_PROCESS # make sure this node will not pause
+	self.process_mode = Node.PROCESS_MODE_ALWAYS # make sure this node will not pause
 
 func _process(delta):
 	# game over

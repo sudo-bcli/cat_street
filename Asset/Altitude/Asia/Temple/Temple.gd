@@ -5,16 +5,16 @@
 extends Node2D
 
 # Exported variables
-export var speed = 150 # how fast will temple move
-export var last = 10 # how long will temple last after spawning, in seconds
+@export var speed = 150 # how fast will temple move
+@export var last = 10 # how long will temple last after spawning, in seconds
 
 # Variables
-onready var rng = RandomNumberGenerator.new() # random number generator
+@onready var rng = RandomNumberGenerator.new() # random number generator
 
 # Nodes
-onready var Doors = [$Door/Left, $Door/Right]
-onready var Lantern = $Lantern
-onready var DeathTimer = $DeathTimer
+@onready var Doors = [$Door/Left, $Door/Right]
+@onready var Lantern = $Lantern
+@onready var DeathTimer = $DeathTimer
 
 # Called when the node enters the scene tree for the first time
 func _ready():

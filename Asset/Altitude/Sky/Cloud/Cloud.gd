@@ -5,13 +5,13 @@
 extends Node2D
 
 # Exported variables
-export var speed = 150 # how fast will this node move
-export var last = 10 # how long will this node live (sec)
+@export var speed = 150 # how fast will this node move
+@export var last = 10 # how long will this node live (sec)
 
 # Nodes
-onready var clouds = [$Cloud1, $Cloud2] # cloud types
-onready var death_timer = $DeathTimer # self-destruct timer
-onready var global = get_node("/root/Global") # random number generator
+@onready var clouds = [$Cloud1, $Cloud2] # cloud types
+@onready var death_timer = $DeathTimer # self-destruct timer
+@onready var global = get_node("/root/Global") # random number generator
 
 # Called when the node enters the scene tree for the first time
 func _ready():

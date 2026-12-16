@@ -2,14 +2,18 @@
 
 importer="mp3"
 type="AudioStreamMP3"
-path="res://.import/Drum.mp3-1022c5a3a06246a918a4983917eaf4f3.mp3str"
+uid="uid://lo4bolac8e85"
+path="res://.godot/imported/Drum.mp3-1022c5a3a06246a918a4983917eaf4f3.mp3str"
 
 [deps]
 
 source_file="res://Asset/Audio/Music/Drum.mp3"
-dest_files=[ "res://.import/Drum.mp3-1022c5a3a06246a918a4983917eaf4f3.mp3str" ]
+dest_files=["res://.godot/imported/Drum.mp3-1022c5a3a06246a918a4983917eaf4f3.mp3str"]
 
 [params]
 
 loop=true
 loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

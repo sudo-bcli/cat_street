@@ -5,21 +5,21 @@
 extends Control
 
 # Nodes
-onready var fps = $Section/Game/FPS/Value
-onready var resolution = $Section/Game/Resolution/Value
-onready var health = $Section/Game/Health/Value
-onready var total_distance = $Section/Game/TotalDistance/Value
-onready var altitude_distance = $Section/Game/AltitudeDistance/Value
-onready var difficulty = $Section/Game/Difficulty/Value
-onready var altitude = $Section/Game/Altitude/Value
-onready var volume = $Section/Game/Volume/Value
-onready var screen = $Section/System/Screen/Value
-onready var processor_count = $Section/System/ProcessorCount/Value
-onready var global = get_node("/root/Global")
+@onready var fps = $Section/Game/FPS/Value
+@onready var resolution = $Section/Game/Resolution/Value
+@onready var health = $Section/Game/Health/Value
+@onready var total_distance = $Section/Game/TotalDistance/Value
+@onready var altitude_distance = $Section/Game/AltitudeDistance/Value
+@onready var difficulty = $Section/Game/Difficulty/Value
+@onready var altitude = $Section/Game/Altitude/Value
+@onready var volume = $Section/Game/Volume/Value
+@onready var screen = $Section/System/Screen/Value
+@onready var processor_count = $Section/System/ProcessorCount/Value
+@onready var global = get_node("/root/Global")
 
 # Called when the node enters the scene tree for the first time
 func _ready():
-	screen.text = str(OS.get_screen_size()) + " " + str(OS.get_screen_dpi()) + " dpi" # read screen resolution
+	screen.text = str(DisplayServer.screen_get_size()) + " " + str(DisplayServer.screen_get_dpi()) + " dpi" # read screen resolution
 	processor_count.text = str(OS.get_processor_count()) # read processor count
 	global.console = self # set global variable
 
@@ -31,7 +31,7 @@ func _process(_delta):
 		self.visible = !self.visible
 	# update debug info
 	fps.text = str(Engine.get_frames_per_second())
-	resolution.text = str(OS.window_size)
+	resolution.text = str(get_window().size)
 	altitude.text = str(global.altitude.height)
 	volume.text = str(global.audio.volume) + 'db'
 	health.text = str(global.player.health)

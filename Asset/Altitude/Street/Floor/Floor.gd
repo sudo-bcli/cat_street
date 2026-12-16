@@ -5,15 +5,15 @@
 extends StaticBody2D
 
 # Exported varibles
-export var speed = 150 # how fast each floor brick moves
-export var last = 10 # how long will each floor birck last after spawning (sec)
+@export var speed = 150 # how fast each floor brick moves
+@export var last = 10 # how long will each floor birck last after spawning (sec)
 
 # Nodes
-onready var DeathTimer = $DeathTimer # self destruct timer
+@onready var DeathTimer = $DeathTimer # self destruct timer
 
 # Called when the node enters the scene tree for the first time
 func _ready():
-	self.constant_linear_velocity.x = -speed # set linear speed of StaticBody, so items which fall on the floor will move with it
+	self.constant_linear_velocity.x = -speed # set linear speed of StaticBody3D, so items which fall on the floor will move with it
 	DeathTimer.wait_time = last # start self destruct count down
 	DeathTimer.start()
 

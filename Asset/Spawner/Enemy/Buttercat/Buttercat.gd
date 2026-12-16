@@ -4,17 +4,17 @@
 
 extends Area2D
 
-export var speed = 120
-export var last = 12
-export var attack = 1
-export var flipped = false
+@export var speed = 120
+@export var last = 12
+@export var attack = 1
+@export var flipped = false
 
-onready var death_timer = $DeathTimer
-onready var animation = $Cat
-onready var balloon = $Balloon
-onready var rocket = $Rocket
-onready var fireworks = $Fireworks
-onready var global = get_node("/root/Global")
+@onready var death_timer = $DeathTimer
+@onready var animation = $Cat
+@onready var balloon = $Balloon
+@onready var rocket = $Rocket
+@onready var fireworks = $Fireworks
+@onready var global = get_node("/root/Global")
 
 func _ready():
 	balloon.visible = false

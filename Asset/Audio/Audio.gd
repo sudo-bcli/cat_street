@@ -7,9 +7,9 @@ extends Node2D
 enum {DRUM,SPACE,SKY,STREET,CAVE,ASIA}
 
 # Exported variables
-export var fade_speed = 3000 # audio stream move in/out speed
-export var music_hideout_x = 5000 # somewhere to hide audio streamers
-export var volume = -10 # volume in db
+@export var fade_speed = 3000 # audio stream move in/out speed
+@export var music_hideout_x = 5000 # somewhere to hide audio streamers
+@export var volume = -10 # volume in db
 
 # Variables
 var current = 0 # music id in playlist, note Drum will always be played, setting playing to 0 means we are just playing Drum
@@ -21,14 +21,14 @@ var moved_out = false
 var moved_in = false
 
 # Nodes
-onready var bgm_drum = $Music/Drum
-onready var bgm_space = $Music/Space
-onready var bgm_sky = $Music/Sky
-onready var bgm_street = $Music/Street
-onready var bgm_cave = $Music/Cave
-onready var bgm_asia = $Music/Asia
-onready var bgms = [bgm_drum,bgm_space,bgm_sky,bgm_street,bgm_cave,bgm_asia]
-onready var global = get_node("/root/Global")
+@onready var bgm_drum = $Music/Drum
+@onready var bgm_space = $Music/Space
+@onready var bgm_sky = $Music/Sky
+@onready var bgm_street = $Music/Street
+@onready var bgm_cave = $Music/Cave
+@onready var bgm_asia = $Music/Asia
+@onready var bgms = [bgm_drum,bgm_space,bgm_sky,bgm_street,bgm_cave,bgm_asia]
+@onready var global = get_node("/root/Global")
 
 # Called when the node enters the scene tree for the first time.
 func _ready():

@@ -5,30 +5,30 @@
 extends Node2D
 
 # Exported variables
-export (Resource) var Wall
-export var wall_speed = 150
-export var wall_last = 20
-export var wall_interval = 6.8
+@export var Wall: Resource
+@export var wall_speed = 150
+@export var wall_last = 20
+@export var wall_interval = 6.8
 
-export (Resource) var StoneColumn
-export var column_speed = 150
-export var column_last = 10
-export var column_interval_min = 0.2
-export var column_interval_max = 1
-export var column_size_min = 0.6
-export var column_size_max = 1
+@export var StoneColumn: Resource
+@export var column_speed = 150
+@export var column_last = 10
+@export var column_interval_min = 0.2
+@export var column_interval_max = 1
+@export var column_size_min = 0.6
+@export var column_size_max = 1
 
 # Variables
-onready var rng = RandomNumberGenerator.new() # random number generator
+@onready var rng = RandomNumberGenerator.new() # random number generator
 
 # Nodes
-onready var TopWallSpawn = $Spawn/TopWall
-onready var BottomWallSpawn = $Spawn/BottomWall
-onready var StalactiteSpawn = $Spawn/Stalactite
-onready var StalagmiteSpawn = $Spawn/Stalagmite
-onready var WallSpawnTimer = $Timer/Wall
-onready var StalactiteSpawnTimer = $Timer/Stalactite
-onready var StalagmiteSpawnTimer = $Timer/Stalagmite
+@onready var TopWallSpawn = $Spawn/TopWall
+@onready var BottomWallSpawn = $Spawn/BottomWall
+@onready var StalactiteSpawn = $Spawn/Stalactite
+@onready var StalagmiteSpawn = $Spawn/Stalagmite
+@onready var WallSpawnTimer = $Timer/Wall
+@onready var StalactiteSpawnTimer = $Timer/Stalactite
+@onready var StalagmiteSpawnTimer = $Timer/Stalagmite
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -48,12 +48,12 @@ func rand_column_spawn_interval(timer):
 # For cave, delay spawned walls look ugly so
 # put it into a function so we can fast spawn walls on ready, don't have to wait for the timer
 func spawn_walls():
-	var top_wall = Wall.instance()
+	var top_wall = Wall.instantiate()
 	top_wall.speed = wall_speed
 	top_wall.last = wall_last
 	top_wall.type = top_wall.TOP
 	TopWallSpawn.add_child(top_wall)
-	var bottom_wall = Wall.instance()
+	var bottom_wall = Wall.instantiate()
 	bottom_wall.speed = wall_speed
 	bottom_wall.last = wall_last
 	bottom_wall.type = bottom_wall.BOTTOM
@@ -65,7 +65,7 @@ func _on_Wall_timeout():
 
 # Spawn stalagmite
 func _on_Stalagmite_timeout():
-	var column = StoneColumn.instance()
+	var column = StoneColumn.instantiate()
 	column.speed = column_speed
 	column.last = column_last
 	column.type = column.STALAGMITE
@@ -74,7 +74,7 @@ func _on_Stalagmite_timeout():
 
 # Spawn stalactitie
 func _on_Stalactite_timeout():
-	var column = StoneColumn.instance()
+	var column = StoneColumn.instantiate()
 	column.speed = column_speed
 	column.last = column_last
 	column.type = column.STALACTITE

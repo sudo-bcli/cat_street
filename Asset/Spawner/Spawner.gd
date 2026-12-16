@@ -12,29 +12,29 @@ extends Node2D
 enum {TOP, BOTTOM, BOTH} # popcat can appear on bottom (street), top (asia, flipped) or both (cave) 
 
 # Variables
-export var disabled = true
-export var has_popcat = true
-export var has_buttercat = true
-export var popcat_at = BOTTOM
+@export var disabled = true
+@export var has_popcat = true
+@export var has_buttercat = true
+@export var popcat_at = BOTTOM
 
 # Popcat
-export (Resource) var Popcat
-export var popcat_speed = 150
-export var popcat_last = 10
-export var popcat_interval_min = 3
-export var popcat_interval_max = 5
-export var popcat_interval_threshold_min = 0.5
-export var popcat_interval_threshold_max = 1.5
+@export var Popcat: Resource
+@export var popcat_speed = 150
+@export var popcat_last = 10
+@export var popcat_interval_min = 3
+@export var popcat_interval_max = 5
+@export var popcat_interval_threshold_min = 0.5
+@export var popcat_interval_threshold_max = 1.5
 
 # Buttercat
-export (Resource) var Buttercat
-export var buttercat_speed = 200
-export var buttercat_last = 10
-export var buttercat_flip = false
-export var buttercat_interval_min = 2
-export var buttercat_interval_max = 5
-export var buttercat_interval_threshold_min = 0.5
-export var buttercat_interval_threshold_max = 1.5
+@export var Buttercat: Resource
+@export var buttercat_speed = 200
+@export var buttercat_last = 10
+@export var buttercat_flip = false
+@export var buttercat_interval_min = 2
+@export var buttercat_interval_max = 5
+@export var buttercat_interval_threshold_min = 0.5
+@export var buttercat_interval_threshold_max = 1.5
 
 # Items
 #export (Resource) var SpaceHelmet
@@ -42,31 +42,31 @@ export var buttercat_interval_threshold_max = 1.5
 #export (Resource) var Mohawk
 #export (Resource) var Spike
 #export (Resource) var Fireworks
-export var item_speed = 100
-export var item_last = 15
+@export var item_speed = 100
+@export var item_last = 15
 
 # Distance
-export var distance = [0,0,0,0,0]
-export var distance_increase = 0.01
-export var total_distance = 0
+@export var distance = [0,0,0,0,0]
+@export var distance_increase = 0.01
+@export var total_distance = 0
 
 # Difficulty
-export var difficulty = 0
-export var difficulty_increase = 0.001
+@export var difficulty = 0
+@export var difficulty_increase = 0.001
 
 # Nodes
-onready var popcat_top = $Popcat/Top
-onready var popcat_bottom = $Popcat/Bottom
-onready var popcat_timer = $Timer/Popcat
+@onready var popcat_top = $Popcat/Top
+@onready var popcat_bottom = $Popcat/Bottom
+@onready var popcat_timer = $Timer/Popcat
 
-onready var buttercat_top = $Buttercat/Top
-onready var buttercat_bottom = $Buttercat/Bottom
-onready var buttercat_timer = $Timer/Buttercat
+@onready var buttercat_top = $Buttercat/Top
+@onready var buttercat_bottom = $Buttercat/Bottom
+@onready var buttercat_timer = $Timer/Buttercat
 
-onready var item_top = $Item/Top
-onready var item_bottom = $Item/Bottom
+@onready var item_top = $Item/Top
+@onready var item_bottom = $Item/Bottom
 
-onready var global = get_node("/root/Global")
+@onready var global = get_node("/root/Global")
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -146,7 +146,7 @@ func clear():
 
 # Spawn a popcat
 func spawn_popcat(at = BOTTOM, start_timer = false):
-	var popcat = Popcat.instance()
+	var popcat = Popcat.instantiate()
 	popcat.speed = popcat_speed
 	popcat.last = popcat_last
 	if at == TOP:
@@ -165,7 +165,7 @@ func spawn_popcat(at = BOTTOM, start_timer = false):
 		start_popcat_timer()
 
 func spawn_buttercat(start_timer = false):
-	var buttercat = Buttercat.instance()
+	var buttercat = Buttercat.instantiate()
 	buttercat.speed = buttercat_speed
 	buttercat.last = buttercat_last
 	buttercat_top.add_child(buttercat)

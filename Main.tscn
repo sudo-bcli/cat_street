@@ -1,43 +1,49 @@
-[gd_scene load_steps=9 format=2]
+[gd_scene format=3 uid="uid://d6g1vn2k7jcf"]
 
-[ext_resource path="res://Asset/Audio/Audio.tscn" type="PackedScene" id=1]
-[ext_resource path="res://Asset/UI/Title/Title.tscn" type="PackedScene" id=2]
-[ext_resource path="res://Asset/Altitude/Altitude.tscn" type="PackedScene" id=3]
-[ext_resource path="res://Asset/Player/Player.tscn" type="PackedScene" id=4]
-[ext_resource path="res://Asset/UI/Console/Console.tscn" type="PackedScene" id=5]
-[ext_resource path="res://Asset/Camera/Camera.tscn" type="PackedScene" id=6]
-[ext_resource path="res://Asset/Spawner/Spawner.tscn" type="PackedScene" id=7]
-[ext_resource path="res://Asset/UI/HUD/HUD.tscn" type="PackedScene" id=8]
+[ext_resource type="PackedScene" path="res://Asset/Audio/Audio.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://Asset/UI/Title/Title.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://Asset/Altitude/Altitude.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://Asset/Player/Player.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://Asset/UI/Console/Console.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://Asset/Camera/Camera.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://Asset/Spawner/Spawner.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://Asset/UI/HUD/HUD.tscn" id="8"]
 
-[node name="Main" type="Node2D"]
+[node name="Main" type="Node2D" unique_id=1322897477]
 
-[node name="Music" parent="." instance=ExtResource( 1 )]
-position = Vector2( 513, 300 )
+[node name="Music" parent="." unique_id=723151560 instance=ExtResource("1")]
+position = Vector2(513, 300)
 
-[node name="Camera" parent="." instance=ExtResource( 6 )]
-position = Vector2( 513, 300 )
+[node name="Camera3D" parent="." unique_id=221985657 instance=ExtResource("6")]
+position = Vector2(513, 300)
 
-[node name="Altitude" parent="." instance=ExtResource( 3 )]
+[node name="Altitude" parent="." unique_id=2075166355 instance=ExtResource("3")]
 
-[node name="Spawner" parent="." instance=ExtResource( 7 )]
-position = Vector2( 1081, 295 )
+[node name="Spawner" parent="." unique_id=323623339 instance=ExtResource("7")]
+position = Vector2(1081, 295)
 
-[node name="Player" parent="." instance=ExtResource( 4 )]
-position = Vector2( 172, 252 )
+[node name="Player" parent="." unique_id=1841758708 instance=ExtResource("4")]
+position = Vector2(172, 252)
 speed = 300
 
-[node name="Title" parent="." instance=ExtResource( 2 )]
+[node name="Title" parent="." unique_id=486051459 instance=ExtResource("2")]
+layout_mode = 3
+anchors_preset = 15
 
-[node name="HUD" parent="." instance=ExtResource( 8 )]
+[node name="HUD" parent="." unique_id=301812296 instance=ExtResource("8")]
 visible = false
-margin_left = 13.0
-margin_top = 9.0
-margin_right = 13.0
-margin_bottom = 9.0
+layout_mode = 3
+anchors_preset = 0
+offset_left = 13.0
+offset_top = 9.0
+offset_right = 13.0
+offset_bottom = 9.0
 
-[node name="Console" parent="." instance=ExtResource( 5 )]
+[node name="Console" parent="." unique_id=74370531 instance=ExtResource("5")]
 visible = false
-margin_left = 13.0
-margin_top = 9.0
-margin_right = 13.0
-margin_bottom = 9.0
+layout_mode = 3
+anchors_preset = 15
+offset_left = 13.0
+offset_top = 9.0
+offset_right = 13.0
+offset_bottom = 9.0

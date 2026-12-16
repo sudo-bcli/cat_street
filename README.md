@@ -1,9 +1,9 @@
 # Cat Street
 
-## Intro
- 2D infinite runner with different altitudes (prototype).
+A side-scrolling cat adventure across Street, Sky, Orbit, Cavern and Asia. Defeat cats to charge a portal, then travel between layers.
 
- * Made for [Linux Game Jam 2022](https://itch.io/jam/linux-game-jam-2022) in 10 days
- * Made with [Godot Engine 3.4](https://godotengine.org/)
- * Open sourced with [GPLv3](https://www.gnu.org/licenses/gpl-3.0.en.html)
-* [Play on itch.io](https://bcli.itch.io/cat-street)
+Open project.godot in Godot 4.7.2 and press F5. The main scene is Delivery.tscn.
+
+Originally made in ten days for [Linux Game Jam 2022](https://itch.io/jam/linux-game-jam-2022). The original Godot 3 project is available at commit b1d1ef1.
+
+[Play on itch.io](https://bcli.itch.io/cat-street) · [Music credits](MUSIC.md) · [GPLv3](LICENSE)

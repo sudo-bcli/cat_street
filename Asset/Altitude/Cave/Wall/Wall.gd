@@ -7,12 +7,12 @@ extends Node2D
 enum {TOP, BOTTOM}
 
 # Exported Variables
-export var speed = 150 # how fast will this node move
-export var last = 15 # how long will this node last
-export var type = TOP # position of the wall
+@export var speed = 150 # how fast will this node move
+@export var last = 15 # how long will this node last
+@export var type = TOP # position of the wall
 
 # Nodes
-onready var DeathTimer = $DeathTimer
+@onready var DeathTimer = $DeathTimer
 
 # Called when the node enters the scene tree for the first time.
 func _ready():

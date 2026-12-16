@@ -8,19 +8,19 @@ extends Node2D
 enum {STALACTITE,STALAGMITE}
 
 # Exported Variables
-export var speed = 150 # how fast will this node move
-export var last = 10 # how long will this node last
-export var size_min = 0.2 # minimal size
-export var size_max = 1 # maximum size
-export var type = STALACTITE # stone column type
+@export var speed = 150 # how fast will this node move
+@export var last = 10 # how long will this node last
+@export var size_min = 0.2 # minimal size
+@export var size_max = 1 # maximum size
+@export var type = STALACTITE # stone column type
 
 # Variables
 var rng = RandomNumberGenerator.new() # random number generator
 
 # Nodes
-onready var Stalactites = [$Stalactite1, $Stalactite2]
-onready var Stalagmites = [$Stalagmite1, $Stalagmite2]
-onready var DeathTimer = $DeathTimer
+@onready var Stalactites = [$Stalactite1, $Stalactite2]
+@onready var Stalagmites = [$Stalagmite1, $Stalagmite2]
+@onready var DeathTimer = $DeathTimer
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
