@@ -1,6 +1,6 @@
 # Cat Street — project handoff
 
-Reviewed against main at a206c2b plus local Calm View changes. Check the working tree and current code before editing.
+Reviewed on 2026-12-19 against main at 3906821 and the itch.io analytics script. Check the working tree and current code before editing.
 
 ## Why this game exists
 
@@ -62,6 +62,13 @@ Check the output for assertion failures and script errors. The regression suite 
 
 Compare both views during repeated turns on Street and flight in Sky. Check that platforms remain bright, then restart to verify the view preference and best score persist together.
 
+## itch.io analytics
+
+- Run `powershell.exe -NoProfile -File .\tools\itch-stats.ps1` from the repository root under the developer's Windows account with access to the real LocalAppData folder. On 2026-12-19, Windows PowerShell 5.1 successfully reused the saved key and retrieved views and downloads without a browser.
+- The script selects project 1509536 from `GET https://api.itch.io/profile/games` and appends a UTC snapshot to `%LOCALAPPDATA%\CatStreetTools\stats\1509536.csv`. Changes cover the interval since the previous run. Totals include the 2022 Jam release and can include repeat activity.
+- The verified API response omitted browser plays. Treat missing values as unknown. Use [project analytics](https://itch.io/game/summary/1509536) for browser plays, referrers and per-file downloads.
+- Only for first use or key rotation, append `-Setup` to the command. Enter a personal web key from https://itch.io/api-keys at the masked prompt. The Butler wharf key lacks `profile:games` access. Windows DPAPI protects the saved key. Keep credentials and analytics history out of Git and never paste keys into chat.
+
 ## Release history and next-session notes
 
 - Source and history live at https://github.com/sudo-bcli/cat_street on main. The 2026 update was pushed as e2eafee. See LICENSE for GPLv3 and MUSIC.md for separate music credits.
@@ -70,5 +77,5 @@ Compare both views during repeated turns on Street and flight in Sky. Check that
 - Use Godot 4.8 templates. The script generates presets in a temporary Git archive and uses GL Compatibility. The mac channel uses a universal ad-hoc signed ZIP without Apple notarization. Check Butler processing, browser play, download visibility and changelog on itch.io after publishing.
 - The 2026 release was built from a clean Git archive using Godot 4.7.2 release templates, GL Compatibility and custom export presets. The checked-in export_presets.cfg still lists Godot 3 targets such as HTML5 and Linux/X11. Recreate Godot 4 presets before a new export. The previous local packaging script was work/package.ps1 in the Codex session workspace, outside this repository.
 - Web used the single-threaded Web template with index.html at the ZIP root. Windows and Linux x86_64 builds shipped with their matching PCK, MUSIC.md and LICENSE. Verify the exported game loads its assets before uploading.
-- The previous session produced a cover, five gameplay screenshots and three platform ZIPs in its outputs folder. The developer reported updating itch.io. The public cover had still shown the old thumbnail at the last check. Verify live status before assuming any particular file is published.
+- On 2026-12-19, Butler processed Calm View build a10d231 for Windows, Linux, macOS and Web. The live browser title screen, changelog and download list were verified. Linux and macOS still need native playtesting.
 - No new feature is scheduled. Start the next session by checking git status, the latest commit and the developer's current request.
