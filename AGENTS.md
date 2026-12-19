@@ -15,7 +15,7 @@ The hook is a mail cat taking a shortcut through the Earth. Start in an American
 - The active scene is Delivery.tscn. Asset/Delivery.gd owns the game loop, state, input, rendering, enemy patterns, audio, progression and HUD. Asset/Depth.gd draws the underground journey and depth effects. Main.tscn and the older scene hierarchy belong to the earlier implementation.
 - Logical resolution is 960 × 540. Keep both run/best and display/calm_view when saving user://mail.cfg.
 
-## Local changes awaiting release
+## Calm View
 
 Press B at any time to toggle Calm and Classic. The title, pause and game-over screens show the current view. Calm defaults to on to help players track enemies and projectiles against detailed scenery.
 
@@ -65,7 +65,9 @@ Compare both views during repeated turns on Street and flight in Sky. Check that
 ## Release history and next-session notes
 
 - Source and history live at https://github.com/sudo-bcli/cat_street on main. The 2026 update was pushed as e2eafee. See LICENSE for GPLv3 and MUSIC.md for separate music credits.
-- Existing public page is https://bcli.itch.io/cat-street. Keep the original jam history. The developer handles itch.io uploads and prefers organic discovery. No Discord promotion is pending.
+- Existing public page is https://bcli.itch.io/cat-street. Preserve the original 2022 Jam downloads and history. The developer prefers organic discovery.
+- Run `python tools/release.py` on Windows to test and package committed HEAD in build/. Use `--publish` only for an authorized release. It uploads the four platform ZIPs to bcli/cat-street via Butler using the short Git commit as the version. Butler is installed in %LOCALAPPDATA%/CatStreetTools/butler. Keep credentials outside the repository.
+- Use Godot 4.8 templates. The script generates presets in a temporary Git archive and uses GL Compatibility. The mac channel uses a universal ad-hoc signed ZIP without Apple notarization. Check Butler processing, browser play, download visibility and changelog on itch.io after publishing.
 - The 2026 release was built from a clean Git archive using Godot 4.7.2 release templates, GL Compatibility and custom export presets. The checked-in export_presets.cfg still lists Godot 3 targets such as HTML5 and Linux/X11. Recreate Godot 4 presets before a new export. The previous local packaging script was work/package.ps1 in the Codex session workspace, outside this repository.
 - Web used the single-threaded Web template with index.html at the ZIP root. Windows and Linux x86_64 builds shipped with their matching PCK, MUSIC.md and LICENSE. Verify the exported game loads its assets before uploading.
 - The previous session produced a cover, five gameplay screenshots and three platform ZIPs in its outputs folder. The developer reported updating itch.io. The public cover had still shown the old thumbnail at the last check. Verify live status before assuming any particular file is published.
