@@ -82,6 +82,8 @@ var previous_zone = 0
 var departure = Vector2.ZERO
 var voices = {}
 var backgrounds = []
+var calm_view := true
+const BACKDROP_TINT = Color(0.10,0.12,0.22,0.49)
 var icons = []
 var channels = {}
 
@@ -198,11 +200,13 @@ func _ready():
 	var cfg = ConfigFile.new()
 	if cfg.load("user://mail.cfg") == OK:
 		best = cfg.get_value("run","best",0)
+		calm_view = cfg.get_value("display","calm_view",true)
 	arrive()
 
 # Horizontal coordinates are in world space. The camera follows in both directions.
 const ORDER = [4,3,0,1,2]
 var camera_x := 0.0
+var camera_anchor := 285.0
 var travel := 0.0
 var shots := []
 var hazards := []
@@ -221,6 +225,7 @@ func flying():
 
 func arrive():
 	pos = Vector2(camera_x+235,310 if flying() else 492)
+	camera_anchor = 285.0
 	speed = Vector2.ZERO
 	face = 1
 	look = 1
@@ -409,6 +414,9 @@ func _input(e):
 		fire(mouse_target())
 	if e is InputEventKey and e.pressed and not e.echo:
 		match e.keycode:
+			KEY_B:
+				calm_view = not calm_view
+				save_settings()
 			KEY_M:
 				muted = not muted
 				mix_music()
@@ -617,7 +625,10 @@ func _physics_process(dt):
 			switch_layer(direction)
 			return
 	travel += absf(pos.x-old.x)
-	camera_x = lerpf(camera_x,pos.x-(285 if look>0 else 675),1-exp(-dt*4))
+	# Ease the look-ahead across the screen when the player turns.
+	var target = 285.0 if look>0 else 675.0
+	camera_anchor = move_toward(camera_anchor,target,180*dt) if calm_view else target
+	camera_x = lerpf(camera_x,pos.x-camera_anchor,1-exp(-dt*4))
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT): fire(mouse_target())
 	elif Input.is_key_pressed(KEY_J) or Input.is_key_pressed(KEY_Z): fire()
 	spawn_clock -= dt
@@ -665,8 +676,12 @@ func _physics_process(dt):
 func save_best():
 	if score<=best: return
 	best = score
+	save_settings()
+
+func save_settings():
 	var cfg = ConfigFile.new()
 	cfg.set_value("run","best",best)
+	cfg.set_value("display","calm_view",calm_view)
 	cfg.save("user://mail.cfg")
 
 func label(s,x,y,size,c=PAPER):
@@ -785,12 +800,14 @@ func draw_hazard(b):
 
 func panorama(zone,y):
 	# Mirror alternating scenery at the edges, keeping the same horizon.
-	var offset = camera_x*0.18
+	var offset = 0.0 if calm_view else camera_x*0.18
 	var first = floori(offset/960)
 	for n in [first,first+1]:
 		var x = n*960-offset+480
 		sprite(backgrounds[zone],Vector2(x,277.5+(-y if zone==4 else y)),Vector2(961,450),0,posmod(n,2)==1,zone==4)
-	if zone==1:
+	if calm_view:
+		draw_rect(Rect2(0,52.5+(-y if zone==4 else y),960,450),BACKDROP_TINT)
+	elif zone==1:
 		for j in 4:
 			icon(5,Vector2(fposmod(j*373-camera_x*0.46,1492)-150,y+118+j*91),150+j*21)
 	if zone in [0,3,4]:
@@ -811,7 +828,7 @@ func atmosphere(low,u):
 	var bottom = ORDER[low]
 	var top = ORDER[low+1]
 	var edge = lerpf(-190,645,height)
-	var drift = camera_x*0.18
+	var drift = 0.0 if calm_view else camera_x*0.18
 	var start = floori(drift/960)
 	var down = 185*height
 	var up = -185*(1-height)
@@ -830,12 +847,15 @@ func atmosphere(low,u):
 			draw_set_transform(Vector2(x,53+y),0,Vector2(-1 if flip else 1,1))
 			draw_texture_rect_region(ABOVE,Rect2(-481,0,962,5.1),Rect2(0,tex.region.position.y+src*h,941,h*5.0/(450-up)),Color(1,1,1,alpha))
 			draw_set_transform(Vector2.ZERO)
+	if calm_view:
+		draw_rect(Rect2(0,53,960,449),BACKDROP_TINT)
 	if low==2:
 		for r in platforms_for_zone(0):
 			sprite(icons[8],view(r.position)+Vector2(r.size.x/2,24+height*900),Vector2(r.size.x,56))
-	var sky_shift = (height-(1 if low==2 else 0))*900
-	for j in 4:
-		icon(5,Vector2(fposmod(j*373-camera_x*0.46,1492)-150,sky_shift+118+j*91),150+j*21)
+	if not calm_view:
+		var sky_shift = (height-(1 if low==2 else 0))*900
+		for j in 4:
+			icon(5,Vector2(fposmod(j*373-camera_x*0.46,1492)-150,sky_shift+118+j*91),150+j*21)
 	for j in 4:
 		var p = Vector2(85+j*274,277+sin(j*4.2)*126+(height-0.5)*1250)
 		var w = (155+39*(j%3))*(0.76 if low==3 else 1.0)
@@ -897,6 +917,7 @@ func _draw():
 	label("A/D  MOVE    "+("W/S  FLY" if flying() else "SPACE x2  JUMP    S  DROP")+"    J  FIRE    MOUSE  AIM + FIRE    P  PAUSE    M  MUSIC",20,527,15)
 	if mode!=1:
 		box(Rect2(141,147,678,222),INK)
+		label("B   /   VIEW   " + ("CALM" if calm_view else "CLASSIC"),535,329,18,GOLD)
 		label(["CAT STREET","","PAUSED","OUT OF LIVES"][mode],180,219,49,GOLD)
 		cat(hero_frame(level) if mode==2 else 3,Vector2(704,234),98)
 		if mode==2:
@@ -932,9 +953,3 @@ func play_attack(kind):
 	if DisplayServer.get_name()=="headless" or t<next_call: return
 	next_call = t+0.21
 	channels[kind].play()
-
-
-
-
-
-

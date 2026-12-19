@@ -1,6 +1,6 @@
 # Cat Street — project handoff
 
-Last reviewed on 2026-12-17 against main at e2eafee. Treat this as a snapshot. Check the working tree and current code before editing.
+Reviewed against main at a206c2b plus local Calm View changes. Check the working tree and current code before editing.
 
 ## Why this game exists
 
@@ -10,10 +10,16 @@ The hook is a mail cat taking a shortcut through the Earth. Start in an American
 
 ## Start here
 
-- Active checkout on the developer's PC is I:/Workspace/Games/cat_street. Earlier copies under Documents/Codex and the old Godot 3 checkout can be stale.
-- Open project.godot with Godot 4.7.2 (Scoop on Windows) and press F5. From the repository root, run `godot --path .`.
+- Active checkout on the developer's PC is D:/bcli/Workspace/Game/cat_street.
+- Use Godot 4.8 at `C:\Users\bclic\scoop\apps\godot\current\godot.exe`. Scoop can change the current version, so check it before testing. Open project.godot and press F5 or run `& $godot --path .` from the repository root with the variable defined below.
 - The active scene is Delivery.tscn. Asset/Delivery.gd owns the game loop, state, input, rendering, enemy patterns, audio, progression and HUD. Asset/Depth.gd draws the underground journey and depth effects. Main.tscn and the older scene hierarchy belong to the earlier implementation.
-- Logical resolution is 960 × 540. Best score uses user://mail.cfg.
+- Logical resolution is 960 × 540. Keep both run/best and display/calm_view when saving user://mail.cfg.
+
+## Local changes awaiting release
+
+Press B at any time to toggle Calm and Classic. The title, pause and game-over screens show the current view. Calm defaults to on to help players track enemies and projectiles against detailed scenery.
+
+In Asset/Delivery.gd, Calm fixes horizontal panorama movement, hides scrolling Sky clouds and applies BACKDROP_TINT behind platforms and combat sprites. On turns, camera_anchor moves toward the new look-ahead position at 180 logical pixels per second. Classic restores the original parallax, colors and camera response. Both modes retain vertical journeys between worlds.
 - The developer normally communicates in Chinese. Keep public game copy and this handoff in English.
 
 ## What actually ships
@@ -46,11 +52,15 @@ See MUSIC.md for track sources and attribution. Keep the Alex-Productions attrib
 Run these commands from the project root, in order, on a fresh checkout.
 
 ```powershell
-godot --headless --import
-godot --headless --script res://TestDelivery.gd
+$godot = 'C:\Users\bclic\scoop\apps\godot\current\godot.exe'
+& $godot --version
+& $godot --headless --import
+& $godot --headless --script res://TestDelivery.gd
 ```
 
 Check the output for assertion failures and script errors. The regression suite exercises generated maps, portal routes, missed gates, movement, damage, attacks, costumes and audio. Also play a visible session to check the HUD, music transitions, portal alignment and inverted controls. Check the browser build separately after export.
+
+Compare both views during repeated turns on Street and flight in Sky. Check that platforms remain bright, then restart to verify the view preference and best score persist together.
 
 ## Release history and next-session notes
 
