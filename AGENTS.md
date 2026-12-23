@@ -1,6 +1,6 @@
 # Cat Street — project handoff
 
-Reviewed on 2026-12-19 against main at 3906821 and the itch.io analytics script. Check the working tree and current code before editing.
+Reviewed on 2026-12-23 against main at 0b99659 and the new project website. Check the working tree and current code before editing.
 
 ## Why this game exists
 
@@ -61,6 +61,13 @@ $godot = 'C:\Users\bclic\scoop\apps\godot\current\godot.exe'
 Check the output for assertion failures and script errors. The regression suite exercises generated maps, portal routes, missed gates, movement, damage, attacks, costumes and audio. Also play a visible session to check the HUD, music transitions, portal alignment and inverted controls. Check the browser build separately after export.
 
 Compare both views during repeated turns on Street and flight in Sky. Check that platforms remain bright, then restart to verify the view preference and best score persist together.
+
+## Project website
+
+- GitHub Pages serves https://sudo-bcli.github.io/cat_street/ from the main branch, /docs folder. Changes pushed there update the public guide independently of itch.io game releases. The personal homepage is a separate repository.
+- Edit docs/index.html, docs/style.css and docs/site.js directly. No build step is required. Keep Chinese and English copy in sync, including the controls and gallery captions in site.js. Use relative asset paths to preserve the /cat_street/ prefix.
+- docs/courier.png comes from the in-game mail cat sprite. Keep docs/screenshots/street.png at its original path because both READMEs use it. The four WebP screenshots show the other worlds in Classic view.
+- Preview with `python -m http.server 8765 --bind 127.0.0.1 --directory docs` and open http://127.0.0.1:8765/. After deployment, verify the public subpath, all five images, language persistence, mobile layout, FAQ and links to itch.io, source and home.
 
 ## itch.io analytics
 

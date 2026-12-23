@@ -1,0 +1,77 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--orange:#ffa552;--line:#2c4162;--muted:#bccbe2;--ink:#091325}
+body{margin:0;background:var(--ink);color:#fff6e7;font:16px/1.75 "Segoe UI","Microsoft YaHei",sans-serif}
+header{border-bottom:1px solid var(--line);background:#0b162a}
+nav,section,footer{width:min(1160px,90%);margin:auto}
+nav,footer,.actions,.bar,.tabs{display:flex;align-items:center;gap:28px}
+nav{height:78px;font-weight:600;font-size:15px}
+a{color:inherit;text-decoration:none}
+a:hover,summary:hover,button:hover{color:var(--orange)}
+.brand{margin-right:auto;font:bold 25px monospace;letter-spacing:-1px}
+.brand span,small,.options a,footer a:first-child{color:var(--orange)}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:none}
+#lang,.source{border:1px solid #526787;border-radius:6px;padding:5px 15px}
+.hero{position:relative;display:grid;grid-template-columns:39fr 55fr;align-items:center;gap:7%;padding:92px 0 95px}
+.hero:before{content:"";position:absolute;inset:0 calc((100% - 99vw)/2);z-index:-1;background:radial-gradient(ellipse at 72% 44%,#25447a80,transparent 65%),radial-gradient(#45608a66 1px,transparent 1.4px) 0 0/28px 28px;mask-image:linear-gradient(black 65%,transparent)}
+.eyebrow,small,.bar{font:bold 13px/1.6 Consolas,monospace;letter-spacing:1.6px}
+.eyebrow{color:#acc3e5}
+.hearts{color:#ff686d;letter-spacing:0;font-size:17px}
+h1{position:relative;margin:26px 0 30px;max-width:425px}
+h1 svg{display:block;width:100%;stroke:currentColor;stroke-width:0;filter:drop-shadow(0 5px #924629) drop-shadow(0 5px #050b15)}
+h1 img{width:40%;position:absolute;right:2%;bottom:48%;transform:rotate(-7deg)}
+p,.caption,dd,footer{color:var(--muted)}
+.intro p{font-size:18px;line-height:1.8;margin-bottom:30px}
+.actions{gap:14px;font-weight:bold}
+.actions a{padding:11px 22px;border-radius:6px}
+.play{background:var(--orange);color:#17192b;box-shadow:0 4px #ab5528}
+.play:hover{background:#ffc181;color:#111}
+.play span:first-child{margin-right:6px}
+.gallery{min-width:0}
+.frame{border:1px solid #536c95;background:#111f39;border-radius:12px;overflow:hidden;box-shadow:0 8px #060e1c,0 20px 50px #02081555}
+.bar{justify-content:space-between;color:#b8cae5;padding:11px 18px}
+.bar span:first-child{color:var(--orange)}
+#full{display:block;position:relative}
+#full span{position:absolute;right:9px;top:12%;background:#091325db;padding:0 8px;border-radius:4px}
+#shot{width:100%;height:auto;display:block}
+.tabs{gap:0}
+.tabs button{flex:1;padding:13px 0;border-top:3px solid transparent;font-weight:bold;font-size:15px}
+.tabs [aria-pressed=true]{background:#ff9f4b13;border-color:var(--orange);color:var(--orange)}
+.caption{margin-top:20px;text-align:center;font-size:15px}
+section+section{padding:60px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(30px,4vw,42px);margin:4px 0 28px;line-height:1.3}
+h3{font-size:21px;margin:0}
+.guide,.options{display:grid;grid-template-columns:1fr 1fr;gap:8%}
+.guide p{margin:8px 0 28px}
+dl,dd{margin:0}
+dl div{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);gap:8px}
+kbd{display:inline-block;background:#172947;border:1px solid #40577b;border-bottom-width:3px;padding:2px 9px;border-radius:5px;font:600 14px/1.55 monospace}
+.options{grid-template-columns:repeat(3,1fr);gap:34px}
+article{display:flex;flex-direction:column;border-top:3px solid #38557c;padding-top:18px}
+article a{margin-top:auto;font-weight:bold}
+details{padding:18px 0;border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-size:18px;font-weight:600}
+summary::marker{color:var(--orange)}
+footer{padding:20px 0 44px;flex-wrap:wrap;font-size:14px}
+footer a:first-child{margin-right:auto}
+@media(max-width:960px){
+.hero{grid-template-columns:1fr;gap:48px;padding:58px 0}
+.intro,.gallery{width:min(100%,680px);margin:auto}
+h1{width:78%}
+.guide,.options{grid-template-columns:1fr;gap:22px}
+}
+@media(max-width:620px){
+nav,footer{gap:12px;font-size:13px}
+nav{height:62px}
+.brand{font-size:19px}
+#lang{padding:4px 7px}
+.hero{padding:44px 0;gap:35px}
+h1{width:95%;margin:20px 0 24px}
+.eyebrow,.bar{font-size:11px;letter-spacing:1px}
+.intro p,.actions,.caption,dl{font-size:15px}
+.actions a{padding:10px 13px}
+.tabs button{font-size:13px;padding:10px 0}
+section+section{padding:38px 0}
+footer a:first-child{width:100%}
+kbd{font-size:12px}
+}
+@media(max-width:410px){nav a[href="#faq"]{display:none}.actions{gap:8px}.actions a{padding:9px;font-size:14px}}
