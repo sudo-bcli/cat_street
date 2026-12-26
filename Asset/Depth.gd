@@ -2,8 +2,8 @@ extends RefCounted
 
 const CROSSING = 3.8
 const ROCK = preload("res://Asset/Core.png")
-const SKYLINE = 53.0
-const VIEW = 450.0
+const SKYLINE = 0.0
+const VIEW = 540.0
 const STRATA = 2880.0
 const DISTANCE = VIEW + STRATA
 const BLEND = 94.0
@@ -45,18 +45,26 @@ static func locator(g,depth):
 	g.draw_circle(dot,7,g.INK,true,-1,true)
 	g.draw_circle(dot,4.5,Color.WHITE,true,-1,true)
 
+static func scroll_at(u):
+	var depth = u-(0.8*sin(2*TAU*u)/2+0.2*sin(TAU*u))/TAU
+	return depth*(DISTANCE+2*BLEND)-100.0*pow(sin(PI*depth),2)
+
+static func surface_shift(scroll:float) -> float:
+	# Keep the entire translucent rock edge over scenery, in both directions.
+	return maxf(0.0,scroll-BLEND-1.0)
+
 static func travel(g,progress):
 	var down = g.previous_zone==3
 	var u = progress if down else 1.0-progress
 	# Zero speed at the endpoints, two fast stretches, a short slowdown at the core.
 	var depth = u-(0.8*sin(2*TAU*u)/2+0.2*sin(TAU*u))/TAU
-	var scroll = depth*(DISTANCE+2*BLEND)-100.0*pow(sin(PI*depth),2)
+	var scroll = scroll_at(u)
 	var top = SKYLINE+VIEW+BLEND-scroll-1
 	if scroll<VIEW+BLEND:
-		g.panorama(3,-scroll*VIEW/(VIEW+BLEND))
+		g.panorama(3,-surface_shift(scroll))
 	var remaining = DISTANCE+2*BLEND-scroll
 	if remaining<VIEW+BLEND:
-		g.panorama(4,remaining*VIEW/(VIEW+BLEND))
+		g.panorama(4,surface_shift(remaining))
 	draw_rock(g,top)
 	var heat = smoothstep(0.09,0.42,depth)*(1-smoothstep(0.56,0.91,depth))
 	for j in 64:
@@ -65,8 +73,7 @@ static func travel(g,progress):
 		var tail = Vector2(3*sin(j),-g.last_dir*float(4+j%19))
 		g.draw_line(Vector2(x,y),Vector2(x,y)+tail,Color(1,0.89,0.48,heat*0.65),1.6,true)
 
-	var dest = g.view(g.pos)-Vector2(0,28)
-	if g.level==4: dest.y = 555-dest.y
+	var dest = g.hero_center()
 	var middle = Vector2(480,277)
 	var pos = g.departure.lerp(middle,smoothstep(0,0.48,progress))
 	pos = pos.lerp(dest,smoothstep(0.52,1,progress))
@@ -74,10 +81,11 @@ static func travel(g,progress):
 	var angle = -g.last_dir*PI*0.5*sin(PI*progress)
 	var far_side = u>=0.5
 	var frame = 71 if far_side else 67
-	var size = Vector2(g.CUT[frame].size.aspect(),1)*60*scale
+	var h = lerpf(g.hero_height(g.previous_zone),g.hero_height(g.level),progress)
+	var size = Vector2(g.CUT[frame].size.aspect(),1)*h*scale
 	var flare = 1.0-smoothstep(0.0,0.095,absf(progress-0.5))
 	for j in 5:
-		g.draw_circle(pos,(55-j*5)*scale,Color(0.16,0.05,0.13,0.072*heat))
+		g.draw_circle(pos,(55-j*5)*scale*h/60.0,Color(0.16,0.05,0.13,0.072*heat))
 	var roll = -1.0 if far_side else 1.0
 	roll *= lerpf(1.0,0.36,1.0-smoothstep(0.0,0.035,absf(u-0.5)))
 	g.draw_set_transform(pos,angle,Vector2(1,roll))
@@ -87,4 +95,3 @@ static func travel(g,progress):
 		g.draw_arc(pos,28+smoothstep(0.405,0.595,progress)*105,0,TAU,72,Color(1,0.95,0.68,flare),4,true)
 		g.draw_arc(pos,46+flare*9,0,TAU,60,Color(1,0.96,0.66,flare*0.6),3,true)
 	if progress>0.08 and progress<0.93: locator(g,depth)
-

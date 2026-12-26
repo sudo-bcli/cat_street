@@ -35,9 +35,6 @@ def build(src, out):
     with zipfile.ZipFile(src / "source.zip") as archive:
         archive.extractall(src)
     (src / "source.zip").unlink()
-    project = src / "project.godot"
-    project.write_text(project.read_text(encoding="utf8").replace(
-        "[rendering]", '[rendering]\nrenderer/rendering_method="gl_compatibility"'), encoding="utf8")
     presets = []
     for i, (channel, (platform, filename, options)) in enumerate(TARGETS.items()):
         presets.append(f'''[preset.{i}]
@@ -45,7 +42,7 @@ name="{channel}"
 platform="{platform}"
 export_filter="all_resources"
 include_filter=""
-exclude_filter="docs/*,tools/*,TestDelivery.gd"
+exclude_filter="docs/*,tools/*,Test*.gd,WavePreview.gd"
 export_path="../{channel}/{filename}"
 
 [preset.{i}.options]
@@ -58,9 +55,13 @@ export_path="../{channel}/{filename}"
         if "blender.exe --version" not in str(error):
             raise
         run(GODOT, "--headless", "--import", cwd=src)
-    tests = run(GODOT, "--headless", "--script", "res://TestDelivery.gd", "--quit-after", "600", cwd=src)
-    if "PASS combat + missed gate" not in tests:
-        raise RuntimeError(tests)
+    for test in sorted(src.glob("Test*.gd")):
+        extra = ["--", "--all-routes"] if test.stem == "TestFlight" else []
+        print("Testing", test.stem, flush=True)
+        tests = run(GODOT, "--headless", "--script", f"res://{test.name}",
+                    "--quit-after", "600", *extra, cwd=src)
+        if "PASS" not in tests and "PROFILE OK" not in tests:
+            raise RuntimeError(tests)
     for channel, (_, filename, _) in TARGETS.items():
         folder = out / channel
         folder.mkdir()
@@ -92,8 +93,8 @@ export_path="../{channel}/{filename}"
                     info.create_system = 3
                     info.external_attr = 0o100755 << 16
                 archive.writestr(info, file.read_bytes(), zipfile.ZIP_DEFLATED)
-            for name in ["LICENSE", "MUSIC.md"]:
-                archive.write(src / name, name)
+            for name in ["LICENSE", "MUSIC.md", "Asset/Post/OFL.txt", "Asset/Post/Korean-OFL.txt"]:
+                archive.write(src / name, Path(name).name)
         with zipfile.ZipFile(dest) as archive:
             if archive.testzip():
                 raise RuntimeError(dest)

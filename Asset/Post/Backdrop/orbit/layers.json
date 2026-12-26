@@ -1,0 +1,106 @@
+{
+  "zone": 2,
+  "world": "orbit",
+  "coordinates": "screen pixels, top left",
+  "width": 960,
+  "height": 540,
+  "baked_inversion": false,
+  "layers": [
+    {
+      "name": "deep-space",
+      "description": "深空",
+      "index": 0,
+      "file": "orbit/01-deep-space.png",
+      "scroll": 0.006,
+      "repeat_width": 1200,
+      "y": 0,
+      "height": 540,
+      "scale": 1,
+      "baked_blur": 0
+    },
+    {
+      "name": "nebula",
+      "description": "星云",
+      "index": 1,
+      "file": "orbit/02-nebula.png",
+      "scroll": 0.016,
+      "repeat_width": 1492,
+      "y": 0,
+      "height": 540,
+      "scale": 1,
+      "baked_blur": 0.47
+    },
+    {
+      "name": "far-stars",
+      "description": "远星群",
+      "index": 2,
+      "file": "orbit/03-far-stars.png",
+      "scroll": 0.028,
+      "repeat_width": 1181,
+      "y": 0,
+      "height": 540,
+      "scale": 1,
+      "baked_blur": 0
+    },
+    {
+      "name": "moon",
+      "description": "弦月",
+      "index": 3,
+      "file": "orbit/04-moon.png",
+      "scroll": 0.043,
+      "repeat_width": 1429,
+      "y": 0,
+      "height": 375,
+      "scale": 0.5,
+      "baked_blur": 0.28
+    },
+    {
+      "name": "giant",
+      "description": "环形行星",
+      "index": 4,
+      "file": "orbit/05-giant.png",
+      "scroll": 0.067,
+      "repeat_width": 2424,
+      "y": 0,
+      "height": 540,
+      "scale": 1,
+      "baked_blur": 0.49
+    },
+    {
+      "name": "asteroid-field",
+      "description": "远处陨石",
+      "index": 5,
+      "file": "orbit/06-asteroid-field.png",
+      "scroll": 0.117,
+      "repeat_width": 1814,
+      "y": 0,
+      "height": 540,
+      "scale": 1,
+      "baked_blur": 0.66
+    },
+    {
+      "name": "orbit-dust",
+      "description": "星尘",
+      "index": 6,
+      "file": "orbit/07-orbit-dust.png",
+      "scroll": 0.189,
+      "repeat_width": 1321,
+      "y": 0,
+      "height": 540,
+      "scale": 1,
+      "baked_blur": 0.16
+    },
+    {
+      "name": "near-rocks",
+      "description": "近处碎石",
+      "index": 7,
+      "file": "orbit/08-near-rocks.png",
+      "scroll": 0.342,
+      "repeat_width": 1972,
+      "y": 0,
+      "height": 540,
+      "scale": 0.5,
+      "baked_blur": 0.38
+    }
+  ]
+}

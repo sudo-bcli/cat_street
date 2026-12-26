@@ -1,0 +1,106 @@
+{
+  "zone": 1,
+  "world": "sky",
+  "coordinates": "screen pixels, top left",
+  "width": 960,
+  "height": 540,
+  "baked_inversion": false,
+  "layers": [
+    {
+      "name": "daylight",
+      "description": "天幕",
+      "index": 0,
+      "file": "sky/01-daylight.png",
+      "scroll": 0.014,
+      "repeat_width": 1216,
+      "y": 0,
+      "height": 540,
+      "scale": 1,
+      "baked_blur": 0.7
+    },
+    {
+      "name": "sunbeams",
+      "description": "高云与光束",
+      "index": 1,
+      "file": "sky/02-sunbeams.png",
+      "scroll": 0.027,
+      "repeat_width": 1452,
+      "y": 0,
+      "height": 355,
+      "scale": 1,
+      "baked_blur": 0.44
+    },
+    {
+      "name": "cirrus",
+      "description": "云海远缘",
+      "index": 2,
+      "file": "sky/03-cirrus.png",
+      "scroll": 0.055,
+      "repeat_width": 1172,
+      "y": 178,
+      "height": 362,
+      "scale": 1,
+      "baked_blur": 1.04
+    },
+    {
+      "name": "towers",
+      "description": "高积云",
+      "index": 3,
+      "file": "sky/04-towers.png",
+      "scroll": 0.097,
+      "repeat_width": 1792,
+      "y": 46,
+      "height": 342,
+      "scale": 1,
+      "baked_blur": 0.58
+    },
+    {
+      "name": "cloud-sea",
+      "description": "层云",
+      "index": 4,
+      "file": "sky/05-cloud-sea.png",
+      "scroll": 0.145,
+      "repeat_width": 1248,
+      "y": 291,
+      "height": 249,
+      "scale": 1,
+      "baked_blur": 0.7
+    },
+    {
+      "name": "rolling-bank",
+      "description": "近处云浪",
+      "index": 5,
+      "file": "sky/06-rolling-bank.png",
+      "scroll": 0.218,
+      "repeat_width": 1568,
+      "y": 326,
+      "height": 214,
+      "scale": 1,
+      "baked_blur": 0.46
+    },
+    {
+      "name": "rim-light",
+      "description": "前景云峰",
+      "index": 6,
+      "file": "sky/07-rim-light.png",
+      "scroll": 0.325,
+      "repeat_width": 1860,
+      "y": 317,
+      "height": 223,
+      "scale": 0.5,
+      "baked_blur": 0.27
+    },
+    {
+      "name": "flyby",
+      "description": "掠过的浮云",
+      "index": 7,
+      "file": "sky/08-flyby.png",
+      "scroll": 0.46,
+      "repeat_width": 1492,
+      "y": 30,
+      "height": 489,
+      "scale": 0.5,
+      "baked_blur": 0.31
+    }
+  ]
+}

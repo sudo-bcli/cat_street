@@ -1,0 +1,106 @@
+{
+  "zone": 3,
+  "world": "cavern",
+  "coordinates": "screen pixels, top left",
+  "width": 960,
+  "height": 540,
+  "baked_inversion": false,
+  "layers": [
+    {
+      "name": "grotto",
+      "description": "岩洞深处",
+      "index": 0,
+      "file": "cavern/01-grotto.png",
+      "scroll": 0.02,
+      "repeat_width": 1190,
+      "y": 0,
+      "height": 540,
+      "scale": 1,
+      "baked_blur": 0.96
+    },
+    {
+      "name": "distant-arches",
+      "description": "深处岩柱",
+      "index": 1,
+      "file": "cavern/02-distant-arches.png",
+      "scroll": 0.063,
+      "repeat_width": 1274,
+      "y": 0,
+      "height": 540,
+      "scale": 1,
+      "baked_blur": 1.39
+    },
+    {
+      "name": "ledges",
+      "description": "中层矿脉",
+      "index": 2,
+      "file": "cavern/03-ledges.png",
+      "scroll": 0.115,
+      "repeat_width": 1586,
+      "y": 0,
+      "height": 540,
+      "scale": 1,
+      "baked_blur": 0.78
+    },
+    {
+      "name": "mist",
+      "description": "幽蓝薄雾",
+      "index": 3,
+      "file": "cavern/04-mist.png",
+      "scroll": 0.163,
+      "repeat_width": 1398,
+      "y": 108,
+      "height": 432,
+      "scale": 1,
+      "baked_blur": 1.1
+    },
+    {
+      "name": "vault",
+      "description": "钟乳石",
+      "index": 4,
+      "file": "cavern/05-vault.png",
+      "scroll": 0.224,
+      "repeat_width": 1192,
+      "y": 0,
+      "height": 212,
+      "scale": 0.5,
+      "baked_blur": 0.32
+    },
+    {
+      "name": "crystals",
+      "description": "水晶石簇",
+      "index": 5,
+      "file": "cavern/06-crystals.png",
+      "scroll": 0.31,
+      "repeat_width": 2004,
+      "y": 0,
+      "height": 540,
+      "scale": 0.5,
+      "baked_blur": 0.37
+    },
+    {
+      "name": "glints",
+      "description": "矿尘与碎岩",
+      "index": 6,
+      "file": "cavern/07-glints.png",
+      "scroll": 0.44,
+      "repeat_width": 1336,
+      "y": 40,
+      "height": 486,
+      "scale": 0.5,
+      "baked_blur": 0.14
+    },
+    {
+      "name": "bedrock",
+      "description": "脚下岩台",
+      "index": 7,
+      "file": "cavern/08-bedrock.png",
+      "scroll": 1,
+      "repeat_width": 960,
+      "y": 442,
+      "height": 98,
+      "scale": 0.5,
+      "baked_blur": 0
+    }
+  ]
+}

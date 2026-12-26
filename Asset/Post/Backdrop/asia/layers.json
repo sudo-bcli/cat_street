@@ -1,0 +1,106 @@
+{
+  "zone": 4,
+  "world": "asia",
+  "coordinates": "screen pixels, top left",
+  "width": 960,
+  "height": 540,
+  "baked_inversion": true,
+  "layers": [
+    {
+      "name": "evening",
+      "description": "晚霞",
+      "index": 0,
+      "file": "asia/01-evening.png",
+      "scroll": 0.019,
+      "repeat_width": 1136,
+      "y": 0,
+      "height": 540,
+      "scale": 1,
+      "baked_blur": 0.7
+    },
+    {
+      "name": "peaks",
+      "description": "暮色山峦",
+      "index": 1,
+      "file": "asia/02-peaks.png",
+      "scroll": 0.062,
+      "repeat_width": 1448,
+      "y": 0,
+      "height": 515,
+      "scale": 1,
+      "baked_blur": 1.13
+    },
+    {
+      "name": "temples",
+      "description": "山城与拱桥",
+      "index": 2,
+      "file": "asia/03-temples.png",
+      "scroll": 0.12,
+      "repeat_width": 1850,
+      "y": 0,
+      "height": 431,
+      "scale": 1,
+      "baked_blur": 0.67
+    },
+    {
+      "name": "cloud-valley",
+      "description": "山间云雾",
+      "index": 3,
+      "file": "asia/04-cloud-valley.png",
+      "scroll": 0.154,
+      "repeat_width": 1290,
+      "y": 0,
+      "height": 335,
+      "scale": 1,
+      "baked_blur": 1.37
+    },
+    {
+      "name": "pavilions",
+      "description": "灯笼与楼阁",
+      "index": 4,
+      "file": "asia/05-pavilions.png",
+      "scroll": 0.26,
+      "repeat_width": 2072,
+      "y": 40,
+      "height": 460,
+      "scale": 0.5,
+      "baked_blur": 0.31
+    },
+    {
+      "name": "sakura",
+      "description": "樱花树",
+      "index": 5,
+      "file": "asia/06-sakura.png",
+      "scroll": 0.339,
+      "repeat_width": 2012,
+      "y": 60,
+      "height": 480,
+      "scale": 0.5,
+      "baked_blur": 0.29
+    },
+    {
+      "name": "balustrade",
+      "description": "石栏与松树",
+      "index": 6,
+      "file": "asia/07-balustrade.png",
+      "scroll": 0.43,
+      "repeat_width": 1330,
+      "y": 61,
+      "height": 223,
+      "scale": 0.5,
+      "baked_blur": 0.25
+    },
+    {
+      "name": "walkway",
+      "description": "石板路面",
+      "index": 7,
+      "file": "asia/08-walkway.png",
+      "scroll": 1,
+      "repeat_width": 960,
+      "y": 0,
+      "height": 118,
+      "scale": 0.5,
+      "baked_blur": 0
+    }
+  ]
+}

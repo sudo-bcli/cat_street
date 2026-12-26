@@ -18,3 +18,9 @@ The previous unused Kawarayu recording by Yubatake, OpenGameArt.org, remains und
 
 Orbit retains the Cat Street composition from tools/score.cjs.
 
+## Delivery and playback
+
+Delivered.wav is an original short instrumental cue created with OpenAI Sound for Cat Street. It plays once on successful delivery through the music bus. The background track keeps playing at a reduced level and returns to its normal gain as the cue decays.
+
+The five original recordings are unchanged. Playback offsets before the shared music gain are Street −4.0 dB, Sky −6.0 dB, Orbit +4.5 dB, Cavern −3.4 dB and Asia −4.3 dB. These match the integrated levels of the five loops, with an extra 1.2 dB reduction for the dense opening of Sky.
+

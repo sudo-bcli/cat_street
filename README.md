@@ -8,6 +8,10 @@ A mail cat sets out from an American town and takes a shortcut through the Earth
 
 ## How to play
 
+Choose an order with **1**, **2** or **3** at the mail counter. Routes take two, three or five crossings. Follow the arrow to the next stop and deliver the letter to the red mailbox at the final destination. A five-crossing route includes a pickup and a return trip. In Orbit, collect your starting letter by flying right.
+
+Defeat 43 different cats to complete the album and earn ten stamps by completing challenges. Open the pause menu to replay attacks, adjust the volume, switch between six languages or export a save. Import a backup from the title screen. See the [delivery guide](docs/PLAYTEST.md) for routes, saves and testing.
+
 Fire envelopes or stomp enemy cats to charge a portal. The first portal takes 12 power. A defeat normally earns one point, but taking down an enemy while standing on a platform earns two. Jump or fly into a charged portal to reach the next layer. If you miss it, you keep your charge.
 
 | Action | Control |
@@ -22,7 +26,7 @@ Fire envelopes or stomp enemy cats to charge a portal. The first portal takes 12
 
 ## Run from source
 
-Open [project.godot](project.godot) in Godot 4.7.2 and press F5 to run the game. The main scene is [Delivery.tscn](Delivery.tscn).
+Open [project.godot](project.godot) in Godot 4.8 and press F5 to run the game. The main scene is [Delivery.tscn](Delivery.tscn).
 
 ## Jam origins and credits
 
