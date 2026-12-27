@@ -10,6 +10,14 @@ func run():
 	root.add_child(g)
 	g.set_physics_process(false)
 	check_clips(g)
+	for frame in range(4) + range(56,72):
+		assert(g.frames[frame].region == g.CUT[frame])
+	for zone in 5:
+		var photo = g.backgrounds[zone]
+		assert(photo.get_width() >= 195 and photo.get_height() >= 143)
+		if zone > 0:
+			assert(Rect2(Vector2.ZERO, photo.atlas.get_size()).encloses(photo.region))
+	assert(g.backgrounds[5].region == Rect2(0,1,941,553))
 	g.mode = 1
 	g.best = 9999999
 	g.switch_layer(1)

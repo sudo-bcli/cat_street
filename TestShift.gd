@@ -150,6 +150,21 @@ func finish_card(g, miss: bool) -> bool:
 	return true
 
 
+func confirm_result(g, action: String, confirm_key: Key) -> void:
+	# Headless tests do not draw the result buttons.
+	g.hit(action, Rect2(549,408,244,48))
+	var result_mode = g.mode
+	var event := InputEventKey.new()
+	event.pressed = true
+	event.keycode = KEY_SPACE
+	for repeat in [false, true, false]:
+		event.echo = repeat
+		g._input(event)
+		assert(g.mode == result_mode and g.page.is_empty())
+	event.keycode = confirm_key
+	g._input(event)
+
+
 func play_shift(g) -> bool:
 	assert(g.profile.data.deliveries == 0 and g.profile.data.stamps.is_empty())
 	for n in 4:
@@ -179,7 +194,7 @@ func play_shift(g) -> bool:
 	assert(g.mission.delivered == 4 and g.profile.data.deliveries == 4)
 	assert("huh" in g.profile.data.stamps and g.profile.data.best >= saved_score)
 	var retained = g.profile.data.stamps.duplicate()
-	g.desk.activate(g, "retry")
+	confirm_result(g, "retry", KEY_ENTER)
 	assert(g.mode == 1 and g.level == route[0] and g.mission.path == route)
 	assert(g.hp == 5 and g.score == 0 and g.stage == 0 and g.killer == -1)
 	assert(g.mission.progress == 0 and g.mission.delivered == 0 and not g.mission.damaged)
@@ -192,5 +207,8 @@ func play_shift(g) -> bool:
 	assert(g.mission.delivered == 1 and g.profile.data.deliveries == 5)
 	var saved = JSON.parse_string(FileAccess.get_file_as_string(g.profile.folder + g.profile.MAIN))
 	assert(saved.deliveries == 5 and saved.stamps == retained and saved.killers["0"] == 1)
+	confirm_result(g, "orders", KEY_KP_ENTER)
+	assert(g.mode == 4 and g.page == "orders")
+	print("PASS Space ignored on result cards, Enter retries, keypad Enter continues")
 	print("PASS both pickups, carry, stamps, Huh defeat, same-card retry and saved deliveries")
 	return true

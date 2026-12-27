@@ -21,8 +21,6 @@ const SMUDGE = 19
 const DAKAIMEN = 22
 const EXTRA = preload("res://Asset/Encore.png")
 
-const CATS_A = preload("res://Asset/CatsA.png")
-const CATS_B = preload("res://Asset/CatsB.png")
 const UNIFORMS = preload("res://Asset/Uniforms.png")
 # Stable IDs from the approved v9 spreadsheet, in zone ID order.
 const CAST = [
@@ -83,25 +81,19 @@ const INK = Color("201937")
 const PAPER = Color("fff2cd")
 const GOLD = Color("ffca43")
 const RED = Color("ed485c")
-const CUT = [
-	Rect2(10,40,300,252),Rect2(330,40,290,252),Rect2(640,40,282,252),Rect2(940,40,310,252),
-	Rect2(20,9,280,327),Rect2(334,9,280,327),Rect2(643,9,280,327),Rect2(954,9,280,327),
-	Rect2(16,635,287,298),Rect2(329,635,287,298),Rect2(640,633,288,300),Rect2(950,635,288,298),
-	Rect2(30,948,279,288),Rect2(332,948,285,288),Rect2(633,940,290,296),Rect2(934,948,315,288),
-	Rect2(13,365,290,243),Rect2(321,365,300,243),Rect2(635,365,295,243),Rect2(946,365,305,243),
-	Rect2(18,630,271,307),Rect2(337,630,265,307),Rect2(645,630,273,307),Rect2(960,630,270,307),
-	Rect2(5,30,308,288),Rect2(316,30,309,288),Rect2(627,30,310,288),Rect2(937,30,317,288),
-	Rect2(5,326,308,303),Rect2(316,326,309,303),Rect2(627,326,310,303),Rect2(937,326,317,303),
-	Rect2(5,660,308,247),Rect2(316,660,309,247),Rect2(627,660,310,247),Rect2(937,660,317,247),
-	Rect2(5,948,308,290),Rect2(316,948,309,290),Rect2(627,948,310,290),Rect2(937,948,317,290),
-	Rect2(3,40,310,282),Rect2(314,40,313,282),Rect2(627,40,315,282),Rect2(942,40,312,282),
-	Rect2(3,349,310,270),Rect2(314,349,313,270),Rect2(627,349,315,270),Rect2(942,349,312,270),
-	Rect2(3,648,310,256),Rect2(314,648,313,256),Rect2(627,648,315,256),Rect2(942,648,312,256),
-	Rect2(3,952,310,290),Rect2(314,952,313,290),Rect2(627,952,315,290),Rect2(942,952,312,290),
-	Rect2(1,55,315,249),Rect2(325,55,295,249),Rect2(626,55,302,249),Rect2(929,55,324,249),
-	Rect2(1,337,315,278),Rect2(325,337,295,278),Rect2(626,337,302,278),Rect2(929,337,324,278),
-	Rect2(1,639,315,268),Rect2(325,639,295,268),Rect2(626,639,302,268),Rect2(929,639,324,268),
-	Rect2(1,933,315,299),Rect2(325,933,295,299),Rect2(626,933,302,299),Rect2(929,933,324,299)]
+# Keep the courier frame IDs used in play, postcards and crossings.
+const CUT = {
+	0: Rect2(10,40,300,252), 1: Rect2(330,40,290,252),
+	2: Rect2(640,40,282,252), 3: Rect2(940,40,310,252),
+	56: Rect2(1,55,315,249), 57: Rect2(325,55,295,249),
+	58: Rect2(626,55,302,249), 59: Rect2(929,55,324,249),
+	60: Rect2(1,337,315,278), 61: Rect2(325,337,295,278),
+	62: Rect2(626,337,302,278), 63: Rect2(929,337,324,278),
+	64: Rect2(1,639,315,268), 65: Rect2(325,639,295,268),
+	66: Rect2(626,639,302,268), 67: Rect2(929,639,324,268),
+	68: Rect2(1,933,315,299), 69: Rect2(325,933,295,299),
+	70: Rect2(626,933,302,299), 71: Rect2(929,933,324,299),
+}
 const ICONS = [
 	Rect2(8,108,406,266),Rect2(474,40,298,380),Rect2(837,95,410,284),
 	Rect2(0,418,419,448),Rect2(423,450,403,378),Rect2(832,505,420,264),
@@ -129,7 +121,7 @@ var mobs := []
 var pops := []
 var music := AudioStreamPlayer.new()
 var muted := false
-var frames := []
+var frames := {}
 const TRACKS = [
 	preload("res://Asset/Audio/Music/MidnightCruiser.mp3"),
 	preload("res://Asset/Audio/Music/OnceMore.wav"),
@@ -232,18 +224,22 @@ func region(sheet,rect):
 
 func _ready():
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	for i in CUT.size():
-		var sheet = EXTRA if i in [4,5,6,7] or i>=16 else MAP
-		if i>=56: sheet = UNIFORMS
-		elif i>=40: sheet = CATS_B
-		elif i>=24: sheet = CATS_A
-		frames.append(region(sheet,CUT[i]))
+	for i in CUT:
+		frames[i] = region(MAP if i < 4 else UNIFORMS, CUT[i])
 	beam = Depth.beam_texture()
 	for x in [10,322]: arrows.append(region(EXTRA,Rect2(x,976,300,249)))
 	for rect in ICONS: icons.append(region(ITEMS,rect))
 	backgrounds.append(preload("res://Asset/StreetTown.png"))
-	for i in range(1, 6):
-		backgrounds.append(region(ABOVE if i<3 else BELOW,Rect2(0,[1,557,1116,558,1115,1][i],941,[541,555,554,482,461,553][i])))
+	# Sky and Orbit are postcard thumbnails. Scale the source rows to the imported atlas.
+	var scale_y := ABOVE.get_height() / 1672.0
+	for rows in [Vector2i(557,1112), Vector2i(1116,1670)]:
+		var top := ceili(rows.x * scale_y)
+		var height := floori(rows.y * scale_y) - top
+		backgrounds.append(region(ABOVE, Rect2(0, top, ABOVE.get_width(), height)))
+	# Below also supplies the full-size rock bed for the underground crossing.
+	backgrounds.append(region(BELOW, Rect2(0,558,941,482)))
+	backgrounds.append(region(BELOW, Rect2(0,1115,941,461)))
+	backgrounds.append(region(BELOW, Rect2(0,1,941,553)))
 	setup_desk()
 	best = profile.data.best
 	muted = not profile.data.music
@@ -667,6 +663,8 @@ func _input(e):
 	if profile.is_choosing(): return
 	if desk.mixer.handle(self,e): return
 	if e is InputEventKey and e.pressed and not e.echo:
+		# A late jump must not dismiss the result or start another run.
+		if mode in [3,4] and page.is_empty() and e.keycode==KEY_SPACE: return
 		if page=="orders" and e.keycode in [KEY_1,KEY_2,KEY_3]:
 			take_order(e.keycode-KEY_1)
 			return
@@ -1107,7 +1105,7 @@ func platforms_for_zone(zone):
 	return out
 
 func draw_strata(top:float):
-	# The middle panel of Below.png is the rock bed between town and cavern.
+	# The top panel of Below.png is the rock bed between town and cavern.
 	var r:Rect2 = backgrounds[5].region
 	var clear = Color(1,1,1,0)
 	var bottom = top + ROCK_TRAVEL - 540

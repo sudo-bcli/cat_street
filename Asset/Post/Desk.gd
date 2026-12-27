@@ -416,11 +416,11 @@ func result(g):
 		row(g,g.loc("穿门 / 已送达","Gates / delivered"),"%d / %d"%[g.stage,m.delivered],274,433,355)
 	rule(g,157,385,646)
 	if win:
-		g.btn("orders",g.loc("继续接单","Next delivery"),Rect2(549,408,244,48),true)
+		g.btn("orders",g.loc("继续接单","Next delivery")+"   ENTER",Rect2(549,408,244,48),true)
 		g.btn("home",g.loc("收工","Finish shift"),Rect2(167,410,160,44))
 		g.btn("stamps",g.loc("成就邮册","Stamps"),Rect2(341,410,160,44))
 	else:
-		g.btn("retry",g.loc("再来一次","Retry")+"   SPACE",Rect2(549,408,244,48),true)
+		g.btn("retry",g.loc("再来一次","Retry")+"   ENTER",Rect2(549,408,244,48),true)
 		g.btn("home",g.loc("主菜单","Home"),Rect2(157,410,111,44))
 		g.btn("reselect",g.loc("换一单","New route"),Rect2(278,410,130,44))
 		g.btn("album",g.loc("猫咪图鉴","Cats"),Rect2(418,410,121,44))

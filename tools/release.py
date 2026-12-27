@@ -30,11 +30,23 @@ def run(*args, cwd=ROOT):
     return result.stdout.strip()
 
 
-def build(src, out):
+def build(src, out, channels):
     run("git", "archive", "--format=zip", "-o", src / "source.zip", "HEAD")
     with zipfile.ZipFile(src / "source.zip") as archive:
         archive.extractall(src)
     (src / "source.zip").unlink()
+    write_presets(src)
+    export_builds(src, out, channels)
+
+
+def write_presets(src):
+    # Share the editor's exclusions. Keep dynamically loaded clips and scenery in all builds.
+    path = src / "export_presets.cfg"
+    exclusions = {line for line in path.read_text(encoding="utf8").splitlines()
+                  if line.startswith("exclude_filter=")}
+    if len(exclusions) != 1:
+        raise RuntimeError("Expected the same exclusions for every editor preset")
+    exclude_filter = exclusions.pop()
     presets = []
     for i, (channel, (platform, filename, options)) in enumerate(TARGETS.items()):
         presets.append(f'''[preset.{i}]
@@ -42,13 +54,16 @@ name="{channel}"
 platform="{platform}"
 export_filter="all_resources"
 include_filter=""
-exclude_filter="docs/*,tools/*,Test*.gd,WavePreview.gd"
+{exclude_filter}
 export_path="../{channel}/{filename}"
 
 [preset.{i}.options]
 {options}
 ''')
-    (src / "export_presets.cfg").write_text("\n".join(presets), encoding="utf8")
+    path.write_text("\n".join(presets), encoding="utf8")
+
+
+def export_builds(src, out, channels):
     try:
         run(GODOT, "--headless", "--import", cwd=src)
     except RuntimeError as error:
@@ -62,7 +77,8 @@ export_path="../{channel}/{filename}"
                     "--quit-after", "600", *extra, cwd=src)
         if "PASS" not in tests and "PROFILE OK" not in tests:
             raise RuntimeError(tests)
-    for channel, (_, filename, _) in TARGETS.items():
+    for channel in channels:
+        filename = TARGETS[channel][1]
         folder = out / channel
         folder.mkdir()
         binary = folder / filename
@@ -106,7 +122,9 @@ export_path="../{channel}/{filename}"
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--publish", action="store_true")
+    parser.add_argument("--web-only", action="store_true", help="Only build or publish the Web channel")
     args = parser.parse_args()
+    channels = ("web",) if args.web_only else tuple(TARGETS)
     version = run("git", "rev-parse", "--short", "HEAD")
     if not run(GODOT, "--version").startswith("4.8."):
         raise RuntimeError("Expected Godot 4.8")
@@ -115,9 +133,9 @@ def main():
     out = Path(tempfile.mkdtemp(prefix=version + "-", dir=base))
     print(out, flush=True)
     with tempfile.TemporaryDirectory() as tmp:
-        build(Path(tmp), out)
+        build(Path(tmp), out, channels)
     if args.publish:
-        for channel in TARGETS:
+        for channel in channels:
             subprocess.run([BUTLER, "push", out / f"cat-street-{channel}.zip",
                             f"{GAME}:{channel}", "--userversion", version], check=True)
         subprocess.run([BUTLER, "status", GAME], check=True)
