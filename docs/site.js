@@ -14,53 +14,80 @@ const glyph = {
  path.setAttribute('fill',y?'#ffa552':'#fff5df');
  $('#title').append(path);
 }));
-const worlds=[
- ['street.png','街头','Street','在条纹遮阳棚上发射信封，赚取双倍能量。','Fire from the striped awnings for double power.'],
- ['sky.webp','天空','Sky','离开地面，在云层中上下飞行。','Leave the pavement and weave through the clouds.'],
- ['orbit.webp','轨道','Orbit','飞越云顶，在星球上空迎战敌猫。','Face the cats in orbit high above the clouds.'],
- ['cavern.webp','洞穴','Cavern','戴上头灯，在地底的平台之间跳跃。','Light the way with your headlamp underground.'],
- ['asia.webp','亚洲','Asia','穿过地心，在倒转的世界继续投递。','Emerge on the other side of Earth, upside down.']
+// The two captures for each world use the matching in-game HUD language.
+const worlds = [
+ ['street', '街头', 'Street', '站在条纹遮阳棚上击败猫咪，获得双倍能量。', 'Defeat cats from the striped awnings for double power.'],
+ ['sky', '天空', 'Sky', '飞进云层，上下移动，躲开彩虹猫。', 'Weave through the clouds to dodge the rainbow cat.'],
+ ['orbit', '宇宙', 'Orbit', '飞过带环的星球，留意迎面而来的陨石。', 'Fly past a ringed planet and watch for incoming meteors.'],
+ ['cavern', '洞穴', 'Cavern', '借着头灯的光，在地底的矿车和平台间跳跃。', 'Light the way between mine carts and platforms with your headlamp.'],
+ ['asia', '亚洲', 'Asia', '穿过地心，倒立着在屋檐间继续送信。', 'Come out upside down in Asia and hop across the rooftops.']
 ];
-const controls=[
- ['A / D · ← / →','左右移动','Move'],
- ['Space × 2','跳跃、空中再跳','Jump, then jump in midair'],
- ['S / ↓','穿过平台下落','Drop through a platform'],
- ['W / S · ↑ / ↓','飞行时升降','Fly up or down'],
- ['J / Z','按住连发信封','Hold to fire envelopes'],
- ['鼠标左键','按住瞄准并射击','Hold to aim and fire','Left click'],
- ['P / Esc','暂停或继续','Pause or resume'],
- ['B','切换舒适模式','Toggle Calm View'],
- ['M','开关音乐','Toggle music']
+// Use plain text for key names and actions. The fourth field localizes a key label.
+const controls = [
+ ['Space', '开始游戏或确认菜单选项', 'Start the game or confirm a menu choice'],
+ ['1 / 2 / 3', '接单（简单 / 困难 / 挑战）', 'Accept Easy, Hard or Challenge'],
+ ['A / D · ← / →', '左右移动', 'Move left or right'],
+ ['Space / W / ↑ / Enter', '跳跃，空中再按一次二段跳', 'Jump, then press again to double-jump'],
+ ['S / ↓', '穿过平台下落', 'Drop through a platform'],
+ ['W / S · ↑ / ↓', '在天空和宇宙中升降', 'Fly up or down in Sky and Orbit'],
+ ['J / Z', '按住连发信封', 'Hold to fire envelopes'],
+ ['鼠标左键', '按住并移动鼠标，瞄准射击', 'Hold to aim and fire', 'Left mouse button'],
+ ['P / Esc', '暂停或继续', 'Pause or resume'],
+ ['M', '开关音乐', 'Toggle music'],
+ ['方向键 / WASD / Tab', '切换菜单选项', 'Navigate menus', 'Arrow keys / WASD / Tab'],
+ ['Enter', '确认选择，结算时继续接单或重试', 'Confirm, continue after delivery or retry after defeat'],
+ ['Esc', '返回上级菜单', 'Go back in menus']
 ];
-const labels=[...document.querySelectorAll('[data-en]')];
-labels.forEach(el=>el.dataset.zh=el.textContent);
-let en=!navigator.language.startsWith('zh'), active=0;
-try { en=JSON.parse(localStorage.getItem('cat-street-en')??String(en)); } catch {}
-function scene(i){
- active=i;
- const w=worlds[i];
- $('#full').href=$('#shot').src='screenshots/'+w[0];
- $('#shot').alt=w[en?2:1]+' · '+w[en?4:3];
- $('#count').textContent='0'+(i+1)+' / 05';
- $('.caption').textContent=w[en?4:3];
- [...$('.tabs').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+const labels = [...document.querySelectorAll('[data-en]')];
+labels.forEach(el => el.dataset.zh = el.textContent);
+let en = !navigator.language.startsWith('zh'), active = 0;
+try {
+ const saved = localStorage.getItem('cat-street-en');
+ if (saved !== null) en = saved === 'true';
+} catch { /* The language switch still works without browser storage. */ }
+
+function scene(i) {
+ active = i;
+ const w = worlds[i];
+ const caption = w[en ? 4 : 3];
+ const image = 'screenshots/' + w[0] + (en ? '' : '-zh') + '.webp?v=1.0.0';
+ $('#full').href = $('#shot').src = image;
+ $('#shot').alt = w[en ? 2 : 1] + ' · ' + caption;
+ $('#count').textContent = [i + 1, worlds.length].map(n => String(n).padStart(2, '0')).join(' / ');
+ $('.caption').textContent = caption;
+ [...$('.tabs').children].forEach((button, j) => button.setAttribute('aria-pressed', i === j));
 }
-function render(){
- document.documentElement.lang=en?'en':'zh-CN';
- labels.forEach(el=>el.textContent=el.dataset[en?'en':'zh']);
- $('#lang').textContent=en?'简体中文':'English';
- $('.tabs').replaceChildren(...worlds.map((w,i)=>{
-  const b=document.createElement('button');
-  b.textContent=w[en?2:1];
-  b.onclick=()=>scene(i);
+
+function render() {
+ document.documentElement.lang = en ? 'en' : 'zh-CN';
+ document.title = (en ? 'Cat Street' : '猫猫街 · Cat Street') + ' v1.0.0 · bcli';
+ $('h1').setAttribute('aria-label', en ? 'Cat Street' : '猫猫街 Cat Street');
+ $('.tabs').setAttribute('aria-label', en ? 'Choose a world' : '选择世界');
+ labels.forEach(el => el.textContent = el.dataset[en ? 'en' : 'zh']);
+ $('#lang').textContent = en ? '简体中文' : 'English';
+ $('#lang').lang = en ? 'zh-CN' : 'en';
+ $('.tabs').replaceChildren(...worlds.map((w, i) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.textContent = w[en ? 2 : 1];
+  b.onclick = () => scene(i);
   return b;
  }));
- $('#keys').innerHTML=controls.map(k=>'<div><dt><kbd>'+(en&&k[3]||k[0])+'</kbd></dt><dd>'+k[en?2:1]+'</dd></div>').join('');
+ $('#keys').replaceChildren(...controls.map(([key, zh, english, enKey]) => {
+  const row = document.createElement('div');
+  const term = document.createElement('dt');
+  const action = document.createElement('dd');
+  term.appendChild(document.createElement('kbd')).textContent = en && enKey ? enKey : key;
+  action.textContent = en ? english : zh;
+  row.append(term, action);
+  return row;
+ }));
  scene(active);
 }
-$('#lang').onclick=()=>{
- en=!en;
- try {localStorage.setItem('cat-street-en',JSON.stringify(en))} catch {}
+
+$('#lang').onclick = () => {
+ en = !en;
+ try { localStorage.setItem('cat-street-en', JSON.stringify(en)); } catch {}
  render();
 };
 render();

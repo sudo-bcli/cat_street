@@ -3,16 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cat Street · bcli</title>
-<meta name="description" content="Play Cat Street, a mail cat’s shortcut through Earth. Explore five worlds, controls and downloads. 猫咪邮递员的地心近路，游戏指南与下载。">
+<title>猫猫街 · Cat Street v1.0.0 · bcli</title>
+<meta name="description" content="猫猫街 v1.0.0 游戏指南、操作与下载。Play Cat Street in your browser or on desktop. Deliver letters across five worlds, meet 43 cats and collect 10 stamps.">
+<meta property="og:title" content="Cat Street v1.0.0 — The Final Delivery">
+<meta property="og:description" content="A mail cat takes a shortcut through Earth. Pick a delivery, charge a portal and find the red mailbox.">
+<meta property="og:image" content="https://sudo-bcli.github.io/cat_street/screenshots/street.png">
 <link rel="icon" href="courier.png">
-<link rel="stylesheet" href="style.css">
-<script defer src="site.js"></script>
+<link rel="stylesheet" href="style.css?v=1.0.0">
+<script defer src="site.js?v=1.0.0"></script>
 </head>
 <body>
 <header><nav>
 <a class="brand" href="https://sudo-bcli.github.io/"><span aria-hidden="true">←</span> bcli<span class="dot">.</span></a>
-<a href="#guide" data-en="How to play">游玩指南</a>
+<a href="#guide" data-en="Guide">游玩指南</a>
 <a href="#get" data-en="Download">下载</a>
 <a href="#faq">FAQ</a>
 <button id="lang" type="button">English</button>
@@ -20,44 +23,88 @@
 <main>
 <section class="hero">
 <div class="intro">
-<div class="eyebrow"><span class="hearts">♥ ♥ ♥ ♥ ♥</span> &nbsp; LINUX GAME JAM 2022</div>
-<h1 aria-label="Cat Street"><svg id="title" viewBox="0 0 35 15" aria-hidden="true"></svg><img src="courier.png" alt=""></h1>
-<p data-en="A mail cat takes a shortcut through Earth. Fly from a small American town into orbit, or dive underground and pop out upside down in Asia.">猫咪邮递员决定抄条近路，直接穿过地球。从美国小镇一路飞入轨道，或是钻进地底，从另一头的亚洲倒立着冒出来。</p>
+<div class="eyebrow">
+<span class="hearts" aria-hidden="true">♥ ♥ ♥ ♥ ♥</span>
+<a href="https://github.com/sudo-bcli/cat_street/releases/tag/v1.0.0">v1.0.0 · <span data-en="The Final Delivery">最后一次投递</span> ↗</a>
+</div>
+<h1 aria-label="猫猫街 Cat Street"><svg id="title" viewBox="0 0 35 15" aria-hidden="true"></svg><img src="courier.png" alt=""></h1>
+<p data-en="You’re a mail cat. Follow the arrow to the red mailbox. Double-jump across the awnings of a small American town, fly through the clouds into orbit, or take a shortcut through Earth and pop out upside down in Asia.">你是一只猫咪邮递员，要跟着箭头把信送到红邮箱。踩着美国小镇的遮阳棚来个二段跳，再穿过云层飞进宇宙。想去亚洲？抄条近路，穿过地心，倒立着从地球另一头钻出来！</p>
+<ul class="stats">
+<li><b>5</b> <span data-en="worlds">个世界</span></li>
+<li><b>18</b> <span data-en="routes">条路线</span></li>
+<li><b>43</b> <span data-en="cats">只猫咪</span></li>
+<li><b>10</b> <span data-en="stamps">枚邮票</span></li>
+</ul>
 <div class="actions"><a class="play" href="https://bcli.itch.io/cat-street"><span aria-hidden="true">▶</span> <span data-en="Play on itch.io">在 itch.io 试玩</span></a><a class="source" href="https://github.com/sudo-bcli/cat_street"><span data-en="Source code">查看源码</span> ↗</a></div>
 </div>
 <div class="gallery">
 <div class="frame">
-<div class="bar"><span>✦ &nbsp; <span data-en="IN GAME">游戏实景</span></span><span id="count"></span></div>
-<a id="full" href="screenshots/street.png" target="_blank" rel="noopener"><img width="960" height="540" id="shot" src="screenshots/street.png" alt="Street"><span aria-hidden="true">↗</span></a>
-<div class="tabs" role="group" aria-label="Worlds"></div>
+<div class="bar"><span>✦ &nbsp; <span data-en="IN GAME">游戏实景</span></span><span id="count">01 / 05</span></div>
+<a id="full" href="screenshots/street-zh.webp?v=1.0.0" target="_blank" rel="noopener"><img width="960" height="540" id="shot" loading="lazy" src="screenshots/street-zh.webp?v=1.0.0" alt="街头"><span aria-hidden="true">↗</span></a>
+<div class="tabs" role="group" aria-label="选择世界"></div>
 </div>
 <div class="caption" aria-live="polite"></div>
 </div>
 </section>
+
 <section id="guide">
-<small>01 / FIELD GUIDE</small><h2 data-en="How to play">游玩指南</h2>
+<small data-en="01 / FIELD GUIDE">01 / 投递手册</small>
+<h2 data-en="How to play">游玩指南</h2>
 <div class="guide">
-<div>
+<div class="route">
+<h3 data-en="Choose a delivery">选一张投递单</h3>
+<p data-en="Press Space on the title screen. Choose one of three cards and follow the stops on your route. Each world has its own scenery, music and mail cat outfit.">在标题画面按空格，从三张投递单里选一张，按路线依次前往各站。每个世界都有自己的风景、音乐和邮递员装扮。</p>
+<ul class="orders">
+<li><b data-en="Easy">简单</b><span data-en="2 portal crossings">穿越 2 次</span></li>
+<li><b data-en="Hard">困难</b><span data-en="3 portal crossings">穿越 3 次</span></li>
+<li><b data-en="Challenge">挑战</b><span data-en="5 crossings. Pick up mail in Orbit or Asia, then turn back.">穿越 5 次，抵达宇宙或亚洲，取件后折返</span></li>
+</ul>
 <h3 data-en="Charge a portal">给传送门充能</h3>
-<p data-en="Start with five hearts. Dodge 13 kinds of enemy cats, stomp them from above or fire envelopes. Each defeat earns one power. Stand on a platform when you score a defeat to earn two.">带着五颗心出发。遇到 13 种敌猫，可以躲开、从上方踩下去，或发射信封。每击败一只得 1 点能量，站在平台上击败则得 2 点。</p>
-<h3 data-en="Take the shortcut">穿过地心</h3>
-<p data-en="At 12 power, jump or fly into a portal. Head up through Sky to Orbit, or down through Cavern to Asia. Each crossing resets your charge and adds two to the next goal, up to 18.">攒够 12 点，跳进或飞进传送门。往上穿过云层进入轨道，往下穿越洞穴抵达亚洲。每次穿越后能量清零，下次所需能量增加 2 点，最高 18 点。</p>
+<p data-en="Start with five hearts. You’ll meet 43 cats, including a few internet celebrities. Dodge their attacks, stomp on them or fire envelopes. Each cat you defeat gives you one point of power, or two if you’re standing on a platform. You need 12 points for your first portal.">带着五颗心出发。路上会遇到 43 只猫，其中有不少是网上的老熟人。你可以躲开攻击，从上方踩猫，或发射信封。每击败一只猫获得 1 点能量，站在平台上击败则得 2 点。第一扇传送门需要 12 点。</p>
+<h3 data-en="Follow the arrow">跟着箭头走</h3>
+<p data-en="Starting in Orbit? Fly right to collect the winged envelope. Shoot down meteors for extra power. Follow the arrow and jump or fly into the charged portal. Each crossing restores one heart, up to five, and raises the next target by two points, up to 18.">从宇宙出发时，先向右飞，接住长翅膀的信封。击碎陨石还能额外充能。按箭头指引，跳进或飞进充好能的传送门。每次穿越恢复一颗心，最多五颗。下一扇门所需能量增加 2 点，最高 18 点。</p>
+<h3 data-en="Find the red mailbox">找到红邮箱</h3>
+<p data-en="Visit each stop in order, then touch the red mailbox at your destination. Take another order to keep your score and remaining hearts. How many letters can you deliver in one shift?">依次经过每一站，到达终点后碰一下红邮箱就能送达。继续接单会保留得分和剩余生命。这一班，你能送出多少封信？</p>
 </div>
+<div class="controls">
+<h3 data-en="Controls">操作说明</h3>
 <dl id="keys"></dl>
 </div>
+</div>
 </section>
-<section id="get"><small>02 / PLAY &amp; DOWNLOAD</small><h2 data-en="Start a run">开始游戏</h2>
+
+<section id="get">
+<small data-en="02 / PLAY &amp; DOWNLOAD">02 / 试玩与下载</small>
+<h2 data-en="Play Cat Street v1.0.0">猫猫街 v1.0.0</h2>
 <div class="options">
-<article><h3 data-en="Browser">浏览器试玩</h3><p data-en="On itch.io, select Run game and wait for the title screen. Press Space to start. Use a keyboard.">在 itch.io 点击 Run game，等标题画面出现后按空格开始。游玩需要键盘。</p><a href="https://bcli.itch.io/cat-street" data-en="Play on itch.io ↗">网页试玩 ↗</a></article>
-<article><h3>Windows · Linux · macOS</h3><p data-en="Download the matching ZIP on itch.io and extract it. Keep the PCK beside the Windows or Linux executable. The experimental Mac build supports Intel and Apple silicon but lacks notarization.">在 itch.io 下载对应系统的 ZIP 并解压。Windows 和 Linux 请将 PCK 与程序放在同一目录。Mac 试验版支持 Intel 和 Apple 芯片，未经苹果公证。</p><a href="https://bcli.itch.io/cat-street#download" data-en="Desktop downloads ↗">下载桌面版 ↗</a></article>
-<article><h3>Godot 4.8</h3><p data-en="Clone the repository or download its ZIP and extract it. Import project.godot in Godot 4.8 and press F5. The game starts in Delivery.tscn.">克隆仓库或下载源码并解压。用 Godot 4.8 导入 project.godot，按 F5 运行。入口场景为 Delivery.tscn。</p><a href="https://github.com/sudo-bcli/cat_street/archive/refs/heads/main.zip" data-en="Source ZIP ↓">下载源码 ZIP ↓</a></article>
-</div></section>
-<section id="faq"><small>03 / FAQ</small><h2 data-en="Common questions">常见问题</h2>
-<details><summary data-en="What if I miss a portal?">错过传送门怎么办？</summary><p data-en="Keep moving. You keep your power until you cross, so you can take the next portal.">继续前进即可。成功穿越前能量会保留，找到下一扇门就能用。</p></details>
-<details><summary data-en="Can I reduce background motion?">能减少背景滚动吗？</summary><p data-en="Press B for Calm View. It keeps the scenery still horizontally, dims it and eases camera turns. Calm is on by default. Press B again for Classic, shown in the gallery. Your choice is saved.">按 B 切换模式。默认的 Calm 固定横向背景、压暗远景并缓和转向。按 B 可切到截图所示的 Classic。游戏会记住你的选择。</p></details>
-<details><summary data-en="Can I play on a phone?">手机可以玩吗？</summary><p data-en="This guide fits a phone screen. The game uses keyboard controls and has no touch controls. A computer is recommended.">本指南支持手机浏览。游戏没有触屏按键，建议用配有键盘的电脑游玩。</p></details>
-<details><summary data-en="Which version should I download?">应该下载哪个版本？</summary><p data-en="Choose cat-street-windows.zip, cat-street-linux.zip or cat-street-mac.zip. Files marked 2022_jam are the original prototype bcli made in ten days for Linux Game Jam.">选择 cat-street-windows.zip、cat-street-linux.zip 或 cat-street-mac.zip。标有 2022_jam 的文件是 bcli 用十天为 Linux Game Jam 制作的初版原型。</p></details>
+<article>
+<h3 data-en="Browser">浏览器试玩</h3>
+<p data-en="Select Run game on itch.io. You’ll need a keyboard to play. Progress is saved in this browser, so export a backup before clearing site data.">在 itch.io 点击 Run game，用键盘游玩。进度自动保存在当前浏览器里，清除网站数据前记得导出备份。</p>
+<a href="https://bcli.itch.io/cat-street" data-en="Play on itch.io ↗">网页试玩 ↗</a>
+</article>
+<article>
+<h3>Windows · Linux · macOS</h3>
+<p data-en="Extract the v1.0.0 ZIP from itch.io. On Windows and Linux, keep the PCK beside the executable. The experimental Mac app supports Intel and Apple silicon. It isn’t notarized, so Gatekeeper may block it.">从 itch.io 下载并解压 v1.0.0 的 ZIP。Windows 和 Linux 版请将 PCK 与程序放在同一目录。Mac 试验版支持 Intel 和 Apple 芯片，未经苹果公证，可能被系统拦截。</p>
+<a href="https://bcli.itch.io/cat-street#download" data-en="Desktop downloads ↗">下载桌面版 ↗</a>
+</article>
+<article>
+<h3 data-en="Source · Godot 4.8">源码 · Godot 4.8</h3>
+<p data-en="Extract the source ZIP, import project.godot in Godot 4.8 and press F5 to play. The main scene is game/Delivery.tscn.">解压源码后，用 Godot 4.8 导入 project.godot，按 F5 运行。游戏主场景是 game/Delivery.tscn。</p>
+<a href="https://github.com/sudo-bcli/cat_street/archive/refs/tags/v1.0.0.zip" data-en="Source ZIP · v1.0.0 ↓">下载 v1.0.0 源码 ZIP ↓</a>
+</article>
+</div>
+</section>
+
+<section id="faq">
+<small>03 / FAQ</small><h2 data-en="Common questions">常见问题</h2>
+<details><summary data-en="What if I miss a portal or the mailbox?">错过传送门或邮箱怎么办？</summary><p data-en="Keep going. You keep your charge if you miss a portal. Take the next one in the direction of the arrow. Once you’ve made every stop, the red mailbox keeps coming back until you reach it.">继续往前走。错过传送门不会丢失能量，跟着箭头进下一扇方向正确的门即可。途经所有站点后，即使错过红邮箱，它也会再次出现。</p></details>
+<details><summary data-en="How do combos work?">连击有什么用？</summary><p data-en="Defeat cats in quick succession to raise your score multiplier. At 5 hits you shoot faster, at 8 you fire two envelopes at once, and at 12 you get five seconds of rapid fire. Taking damage or going four seconds without a defeat breaks the combo.">连续击败猫咪可以提高得分倍率。5 连击加快射速，8 连击同时发射两封信，12 连击进入 5 秒的高速连发。受到伤害或连续 4 秒没有击败猫咪，连击就会中断。</p></details>
+<details><summary data-en="How do I collect cats and stamps?">怎样收集猫咪和邮票？</summary><p data-en="Defeat a cat to add it to your album. Open Cats on the title screen or in the pause menu to replay its attack with sound. There are 43 cats, including familiar faces from the internet. Open Stamps to see the challenges for all 10 stamps.">击败一只猫就能把它收进图鉴。标题画面和暂停菜单都能打开「猫咪图鉴」，重播攻击动作和音效。43 只猫里藏着不少熟悉的网络名猫。打开「邮册」可查看 10 枚邮票各自的挑战条件。</p></details>
+<details><summary data-en="Can I transfer my save between browser and desktop?">网页版和桌面版能互相转移存档吗？</summary><p data-en="Yes. Records, cats and stamps are saved locally. Choose Save → Export on the title screen or while paused. On the other device, choose Save → Import on the title screen. A backup can’t resume a delivery in progress.">可以。游戏纪录、猫咪和邮票会自动保存在本地。在标题画面或暂停菜单选择「存档 → 导出备份」，再到另一台设备的标题画面选择「存档 → 导入存档」。备份不包含正在进行的投递。</p></details>
+<details><summary data-en="Which languages can I play in?">游戏支持哪些语言？</summary><p data-en="Open Language on the title screen or while paused to choose English, Simplified Chinese, Japanese, Korean, Russian or Spanish.">在标题画面或暂停菜单打开「语言」，可选择简体中文、英语、日语、韩语、俄语或西班牙语。</p></details>
+<details><summary data-en="Can I play on a phone?">手机可以玩吗？</summary><p data-en="You can read this guide on a phone. The game uses a keyboard and has no touch controls. A computer is recommended.">手机可以浏览本指南。游戏需要键盘，没有触屏按键，建议使用电脑游玩。</p></details>
+<details><summary data-en="What are the 2022_jam downloads?">标有 2022_jam 的文件是什么？</summary><p data-en="I made the original prototype in ten days for Linux Game Jam 2022, my first game jam. Four years later I came back to finish Cat Street. For the game described here, choose a v1.0.0 download on itch.io.">2022 年，我用十天做出了《猫猫街》的原型，参加了人生第一次游戏开发比赛 Linux Game Jam。四年后，我回来完成了这款游戏。标有 2022_jam 的是当年的原型，想玩本页介绍的版本，请在 itch.io 选择 v1.0.0。</p><a href="https://github.com/sudo-bcli/cat_street/tree/linux-game-jam-2022" data-en="Original jam source ↗">查看 2022 年原型源码 ↗</a></details>
 </section>
 </main>
-<footer><a href="https://sudo-bcli.github.io/" data-en="← Back to bcli’s home">← 返回 bcli 主页</a><a href="https://github.com/sudo-bcli/cat_street">GitHub</a><a href="https://github.com/sudo-bcli/cat_street/blob/main/LICENSE">GPLv3</a><a href="https://github.com/sudo-bcli/cat_street/blob/main/MUSIC.md" data-en="Music credits">音乐署名</a></footer>
+<footer><a href="https://sudo-bcli.github.io/" data-en="← Back to bcli’s home">← 返回 bcli 主页</a><a href="https://github.com/sudo-bcli/cat_street">GitHub</a><a href="https://github.com/sudo-bcli/cat_street/releases/tag/v1.0.0" data-en="Release v1.0.0">发布说明 v1.0.0</a><a href="https://github.com/sudo-bcli/cat_street/blob/v1.0.0/LICENSE">GPLv3</a><a href="https://github.com/sudo-bcli/cat_street/blob/v1.0.0/MUSIC.md" data-en="Music credits">音乐署名</a></footer>
 </body></html>
