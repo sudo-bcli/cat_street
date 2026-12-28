@@ -26,7 +26,22 @@ Fire envelopes or stomp enemy cats to charge a portal. The first portal takes 12
 
 ## Run from source
 
-Open [project.godot](project.godot) in Godot 4.8 and press F5 to run the game. The main scene is [Delivery.tscn](Delivery.tscn).
+Open [project.godot](project.godot) in Godot 4.8 and press F5 to run the game. The main scene is [game/Delivery.tscn](game/Delivery.tscn).
+
+Start with `_physics_process` in [game/Delivery.gd](game/Delivery.gd) for frame order or `begin_order` for the start of a delivery.
+
+| Change | Where to look |
+| --- | --- |
+| Routes, pickups and mailboxes | [game/orders](game/orders) |
+| Terrain, portals, crossings and parallax | [game/world](game/world) |
+| Waves, attacks, cat IDs and animation | [game/combat](game/combat), [game/cats](game/cats) |
+| Character drawing, menus and translations | [game/rendering](game/rendering), [game/ui](game/ui) |
+| Volume, music transitions and saves | [game/audio](game/audio), [game/save](game/save) |
+| Images, recordings, fonts and licenses | [assets](assets), [music credits](MUSIC.md) |
+
+Run `python tools/test.py` from the project root to import assets and run all [regression tests](tests), including all 18 routes. Set `GODOT` to the Godot 4.8 executable path if needed.
+
+Run `python tools/release.py --preview-web` to test the working tree and [build a smaller Web ZIP](docs/PLAYTEST.md#packaging) locally.
 
 ## Jam origins and credits
 

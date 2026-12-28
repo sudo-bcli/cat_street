@@ -1,6 +1,6 @@
 # Cat Street delivery guide
 
-Open project.godot with Godot 4.8 and press F5. The main scene is Delivery.tscn. Progress is local to the device or browser. No account is required.
+Open project.godot with Godot 4.8 and press F5. The main scene is [game/Delivery.tscn](../game/Delivery.tscn). Progress is local to the device or browser. No account is required.
 
 ## Play
 
@@ -32,32 +32,44 @@ The first launch reads the previous score from user://mail.cfg and leaves it int
 
 Choose Save on the title screen to transfer a JSON file. Export also works during pause. Import checks size, version, fields, IDs and numeric ranges. Review the summary before choosing to replace the current file. Importing the same backup again does not add progress. On Web the browser handles download and file selection locally. Storage depends on the browser profile and site. Export before clearing site data, changing device or moving to a different host. Avoid running two active games in different tabs of the same site since they share a save.
 
-Auto uses the first supported browser preference or the operating system language. The fallback is English. A manual choice persists across launches. The supported languages are Chinese, English, Japanese, Korean, Russian and Spanish. The display fonts are custom-named weight 800 subsets of [Noto Sans SC](https://github.com/google/fonts/tree/main/ofl/notosanssc) and [Noto Sans KR](https://github.com/google/fonts/tree/main/ofl/notosanskr). The OFL files are in Asset/Post. Regenerate the subsets for new glyphs.
+Auto uses the first supported browser preference or the operating system language. The fallback is English. A manual choice persists across launches. The supported languages are Chinese, English, Japanese, Korean, Russian and Spanish. The display fonts are custom-named weight 800 subsets of [Noto Sans SC](https://github.com/google/fonts/tree/main/ofl/notosanssc) and [Noto Sans KR](https://github.com/google/fonts/tree/main/ofl/notosanskr). The OFL files are in [assets/fonts](../assets/fonts). Regenerate the subsets for new glyphs.
 
 ## Project layout
 
-Delivery.gd owns the loop, physics and presentation. Asset/Post contains Route for offers and delivery state, Waves for formations and attack timing, Terrain for platforms and meteors, Attacks for combat, CatClips for variable-duration frames and voices, Profile for local storage, and Postcard, Front, Desk, Roster and Words for the UI. Backdrop contains the five sets of eight parallax layers. Only adjacent scenes are needed during a crossing. Clip atlases are loaded on demand and retained through the last draw command of each frame.
+The scene controller in [Delivery.gd](../game/Delivery.gd) coordinates orders, input, movement and combat. Its physics loop advances timers and moves the courier before checking a gate, pickup or delivery. Those events can end the current frame before combat starts.
+
+| Folder | Responsibility |
+| --- | --- |
+| [game/orders](../game/orders) | Route generates offers and tracks the next required stop, pickups and mailbox. |
+| [game/world](../game/world) | Terrain owns ledges and meteors. Portals places exits. Scenery, Depth and CatParallax draw the world and transitions. |
+| [game/combat](../game/combat) | Waves schedules formations. Attacks controls warnings, movement and projectiles. |
+| [game/cats](../game/cats) | Roster maps stable IDs to pools and localized names. ClipData holds frame timings. CatClips loads the images and sounds. |
+| [game/rendering](../game/rendering) | Playfield draws costumes, combat and effects on the shared canvas. |
+| [game/ui](../game/ui) | Postcard supplies shared navigation and text. Front draws the title and HUD. Desk handles menu actions and results. Words holds translations. |
+| [game/audio](../game/audio) | GameAudio plays clips and crossfades music. Mixer manages audio buses and controls. |
+| [game/save](../game/save) | Profile validates and migrates local progress, handles backup recovery and transfers saves. |
+
+The active media are in [assets](../assets). Keep their Godot import settings and UIDs when moving files. Each world has one `layers.json` under `assets/backdrops/`. CatClips builds paths from sparse IDs under `assets/cats/`. A filename search alone will miss these resources. Only the current and adjacent backdrop are needed during a crossing. Atlas pages stay alive through the last draw command of each frame.
 
 ## Regression checks
 
-Run from the project root. Tests isolate their data from player profiles.
+Use `python tools/test.py` from the project root. It checks Godot 4.8, imports resources and runs every `tests/Test*.gd` script. Set the `GODOT` environment variable to override automatic detection. The release script uses the same runner on a clean archive. Scene tests create disposable profiles through [GameTest.gd](../tests/GameTest.gd) before the scene enters the tree.
+
+To run an individual check, import once and select a script. For example, these check dynamic assets, gameplay and all routes.
 
 ```powershell
 godot --headless --import
-godot --headless --script res://TestProfile.gd
-godot --headless --script res://TestAudio.gd
-godot --headless --script res://TestDelivery.gd
-godot --headless --script res://TestPost.gd
-godot --headless --script res://TestRoutes.gd
-godot --headless --script res://TestTerrain.gd
-godot --headless --script res://TestWaves.gd
-godot --headless --script res://TestShift.gd
-godot --headless --script res://TestStamps.gd
-godot --headless --script res://TestFlight.gd -- --all-routes
+godot --headless --script res://tests/TestAssets.gd
+godot --headless --script res://tests/TestDelivery.gd
+godot --headless --script res://tests/TestFlight.gd -- --all-routes
 ```
 
 TestFlight drives real movement, combat, gate contacts and mailbox collection. Its automated aim is deliberately precise, so runs do not predict human difficulty. TestShift stages gate contacts for detours, both pickups, carry-over, failure and retries. TestStamps exercises thresholds and duplicate awards. Other suites cover migration, backups, maps, attacks, collisions, terrain, progression and all 58 cat appearances.
 
 ## Packaging
+
+Use `python tools/release.py --preview-web` to test local changes and build `build/web-preview-*/cat-street-web.zip` without publishing. Serve the adjacent `web/` directory over HTTP to play. The preview and committed Web releases use the same temporary Godot project. Its texture imports use lossy compression for scenery, sprite sheets and cat animations, with higher quality for the molten core. Resolution, audio, UI, the editor presets and desktop assets stay unchanged. The editor's Web Playtest preset uses the original imports.
+
+Compare the size of `index.pck` when tuning the first load. The browser fetches it and `index.wasm` before gameplay. ZIP size measures the upload, and HTTP compression and caching affect the bytes players actually download.
 
 The project includes presets for single-threaded Web, Windows x86-64 and Linux x86-64 with the compatibility renderer. On Windows, run `python tools/release.py` to test and package the committed revision for all three platforms and universal macOS. Add `--web-only` to build just the browser version. This also limits `--publish` to the Web channel. The release version is the short Git commit ID. Use the matching [official 4.8 templates](https://github.com/godotengine/godot-builds/releases/tag/4.8-stable). Web needs an HTTP server with a WebAssembly MIME type. Keep index.html at the archive root. Retain LICENSE, [music credits](../MUSIC.md) and both font licenses. In Asia, listen for Dakaimen’s “真棒！” just after the double tap. Other attack calls should not interrupt the phrase. Check the same cue in the album and on the result postcard. Before release, check media permissions, Linux playback and browser saves in an actual itch.io embed.

@@ -1,4 +1,7 @@
 .godot/
 .import/
 export_credentials.cfg
-build/
+/build/*
+!/build/.gdignore
+__pycache__/
+/catstreet-web-*.zip

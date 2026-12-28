@@ -1,14 +1,18 @@
-"""Run python tools/release.py to build HEAD. Add --publish to upload after checks."""
+"""Build committed HEAD for release or preview the working tree with --preview-web."""
 import argparse
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import tempfile
 import zipfile
 
-ROOT = Path(__file__).resolve().parents[1]
-GODOT = Path.home() / "scoop/apps/godot/current/godot.exe"
+if __package__:
+    from .test import GODOT, ROOT, check_godot, run, run_tests
+else:
+    from test import GODOT, ROOT, check_godot, run, run_tests
+
 BUTLER = Path(os.environ["LOCALAPPDATA"]) / "CatStreetTools/butler/butler.exe"
 GAME = "bcli/cat-street"
 TARGETS = {
@@ -21,22 +25,50 @@ codesign/codesign=1'''),
 }
 
 
-def run(*args, cwd=ROOT):
-    result = subprocess.run(args, cwd=cwd, stdout=subprocess.PIPE,
-                            stderr=subprocess.STDOUT, encoding="utf-8", errors="replace")
-    if result.returncode or re.search(r"ERROR:|Assertion failed", result.stdout):
-        raise RuntimeError("\n".join(line for line in result.stdout.splitlines()
-                                     if "ERROR:" in line) or result.stdout[-1000:])
-    return result.stdout.strip()
-
-
 def build(src, out, channels):
     run("git", "archive", "--format=zip", "-o", src / "source.zip", "HEAD")
     with zipfile.ZipFile(src / "source.zip") as archive:
         archive.extractall(src)
     (src / "source.zip").unlink()
-    write_presets(src)
-    export_builds(src, out, channels)
+    if "web" in channels:
+        export_web(src, out)
+    desktop = [channel for channel in channels if channel != "web"]
+    if desktop:
+        write_presets(src)
+        export_builds(src, out, desktop)
+
+
+def prepare_web_copy(source, target):
+    """Isolate Web imports from the editor cache and the desktop release."""
+    for name in ("project.godot", "export_presets.cfg", "LICENSE", "MUSIC.md"):
+        shutil.copyfile(source / name, target / name)
+    for folder in ("game", "assets", "tests"):
+        shutil.copytree(source / folder, target / folder)
+
+    # The browser downloads the entire PCK before play. Keep pixel sizes, alpha
+    # and mipmaps, but spend fewer bytes on textures than in native builds.
+    for folder, quality in (("backdrops", 0.86), ("sprites", 0.90), ("cats", 0.75)):
+        for image in (target / "assets" / folder).rglob("*.png"):
+            if image.name == "Posters.png":
+                continue
+            # Gradients in the molten core show banding at lower quality.
+            value = 0.95 if image.name == "Core.png" else quality
+            path = image.with_suffix(".png.import")
+            settings = path.read_text(encoding="utf8")
+            for key, setting in (("mode", 1), ("lossy_quality", value)):
+                settings, count = re.subn(rf"^compress/{key}=[0-9.]+$", f"compress/{key}={setting}",
+                                          settings, flags=re.MULTILINE)
+                if count != 1:
+                    raise RuntimeError(f"Expected one compress/{key} setting in {path}")
+            path.write_text(settings, encoding="utf8")
+
+
+def export_web(source, out):
+    with tempfile.TemporaryDirectory() as tmp:
+        web = Path(tmp)
+        prepare_web_copy(source, web)
+        write_presets(web)
+        export_builds(web, out, ("web",))
 
 
 def write_presets(src):
@@ -64,19 +96,7 @@ export_path="../{channel}/{filename}"
 
 
 def export_builds(src, out, channels):
-    try:
-        run(GODOT, "--headless", "--import", cwd=src)
-    except RuntimeError as error:
-        if "blender.exe --version" not in str(error):
-            raise
-        run(GODOT, "--headless", "--import", cwd=src)
-    for test in sorted(src.glob("Test*.gd")):
-        extra = ["--", "--all-routes"] if test.stem == "TestFlight" else []
-        print("Testing", test.stem, flush=True)
-        tests = run(GODOT, "--headless", "--script", f"res://{test.name}",
-                    "--quit-after", "600", *extra, cwd=src)
-        if "PASS" not in tests and "PROFILE OK" not in tests:
-            raise RuntimeError(tests)
+    run_tests(src)
     for channel in channels:
         filename = TARGETS[channel][1]
         folder = out / channel
@@ -109,7 +129,7 @@ def export_builds(src, out, channels):
                     info.create_system = 3
                     info.external_attr = 0o100755 << 16
                 archive.writestr(info, file.read_bytes(), zipfile.ZIP_DEFLATED)
-            for name in ["LICENSE", "MUSIC.md", "Asset/Post/OFL.txt", "Asset/Post/Korean-OFL.txt"]:
+            for name in ["LICENSE", "MUSIC.md", "assets/fonts/OFL.txt", "assets/fonts/Korean-OFL.txt"]:
                 archive.write(src / name, Path(name).name)
         with zipfile.ZipFile(dest) as archive:
             if archive.testzip():
@@ -117,21 +137,31 @@ def export_builds(src, out, channels):
             if channel == "mac" and not any(".app/Contents/MacOS/" in f.filename
                     and f.external_attr >> 16 & 0o111 and f.file_size for f in archive.infolist()):
                 raise RuntimeError("Missing executable in Mac bundle")
+        if channel == "web":
+            wasm = binary.with_suffix(".wasm")
+            print(f"Web ZIP {dest.stat().st_size / 1e6:.2f} MB, "
+                  f"PCK {pack.stat().st_size / 1e6:.2f} MB, WASM {wasm.stat().st_size / 1e6:.2f} MB")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--publish", action="store_true")
     parser.add_argument("--web-only", action="store_true", help="Only build or publish the Web channel")
+    parser.add_argument("--preview-web", action="store_true",
+                        help="Test and package local Web changes without committing or publishing")
     args = parser.parse_args()
+    if args.preview_web and (args.publish or args.web_only):
+        parser.error("--preview-web is a local build and cannot be combined with --publish or --web-only")
     channels = ("web",) if args.web_only else tuple(TARGETS)
-    version = run("git", "rev-parse", "--short", "HEAD")
-    if not run(GODOT, "--version").startswith("4.8."):
-        raise RuntimeError("Expected Godot 4.8")
+    version = "web-preview" if args.preview_web else run("git", "rev-parse", "--short", "HEAD")
+    check_godot()
     base = ROOT / "build"
     base.mkdir(exist_ok=True)
     out = Path(tempfile.mkdtemp(prefix=version + "-", dir=base))
     print(out, flush=True)
+    if args.preview_web:
+        export_web(ROOT, out)
+        return
     with tempfile.TemporaryDirectory() as tmp:
         build(Path(tmp), out, channels)
     if args.publish:

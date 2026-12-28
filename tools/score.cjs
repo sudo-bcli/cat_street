@@ -1,5 +1,10 @@
 // Run node tools/score.cjs at the project root. Original music and synthesized cues.
 const fs=require('node:fs')
+const path=require('node:path')
+// Keep experiments out of the imported assets. Rerendering can change orbit.wav.
+const out=path.join(__dirname, '..', 'build', 'score')
+fs.mkdirSync(out,{recursive:true})
+fs.writeFileSync(path.join(out,'.gdignore'),'')
 const R=24000, T=2*Math.PI, {sin,exp,cos,min,max,tanh}=Math
 let seed=731, len,L,H
 function noise(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/2147483648-1}
@@ -27,7 +32,7 @@ function save(name,rms,space=0){
  wav.write('data',36);wav.writeUInt32LE(4*len,40)
  for(let i=0;i<len;i++)for(let c=0;c<2;c++)wav.writeInt16LE(Math.round(29490*tanh(gain*(c?H:L)[i])),44+i*4+c*2)
  if(process.argv.includes('--effects') && ['street','sky','orbit','cavern','asia'].includes(name))return
- fs.writeFileSync('Asset/Audio/'+name+'.wav',wav)
+ fs.writeFileSync(path.join(out,name+'.wav'),wav)
  console.log(name,len/R)
 }
 const freq=n=>440*2**((n-69)/12)

@@ -26,7 +26,22 @@
 
 ## 从源码运行
 
-用 Godot 4.8 打开 [project.godot](project.godot)，按 F5 运行游戏。主场景是 [Delivery.tscn](Delivery.tscn)。
+用 Godot 4.8 打开 [project.godot](project.godot)，按 F5 运行游戏。主场景是 [game/Delivery.tscn](game/Delivery.tscn)。
+
+从 [game/Delivery.gd](game/Delivery.gd) 的 `_physics_process` 看每帧的执行顺序，从 `begin_order` 看一趟投递如何开始。改动某个玩法时，可以直接从下表找到对应目录。
+
+| 想修改的内容 | 位置 |
+| --- | --- |
+| 投递路线、取信与邮箱 | [game/orders](game/orders) |
+| 地形、传送门、世界切换与视差背景 | [game/world](game/world) |
+| 敌人波次、攻击行为、猫咪编号和动画 | [game/combat](game/combat)、[game/cats](game/cats) |
+| 角色绘制、菜单和多语言文本 | [game/rendering](game/rendering)、[game/ui](game/ui) |
+| 音量、切歌与存档 | [game/audio](game/audio)、[game/save](game/save) |
+| 图片、录音、字体和授权文件 | [assets](assets)、[音乐署名](MUSIC.md) |
+
+在项目根目录运行 `python tools/test.py`，会导入资源并运行 [tests](tests) 中的全部回归测试，包括 18 条路线。可用 `GODOT` 环境变量指定 Godot 4.8 的路径。
+
+运行 `python tools/release.py --preview-web` 可测试当前工作区，并在本地[生成精简版 Web 压缩包](docs/PLAYTEST.md#packaging)。
 
 ## 开发起源与鸣谢
 
